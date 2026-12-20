@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biology Self-Test: Bioenergetics & Exchange of Gases</title>
+<meta name="claude:search" content="A 50-question multiple-choice biology practice quiz for Class IX-X covering Bioenergetics (photosynthesis, respiration, ATP) and Exchange of Gases (breathing, respiratory diseases). Shows instant feedback with textbook page references, a per-question timer, and a final report with time spent, accuracy and weak topics.">
+<style>
+:root{--bg:#e3f4fe;--fg:#0c2a3f;--card:#fff;--mut:#4f6b7e;--bd:#b9dcf2;--ok:#17794a;--okb:#dff3e7;--bad:#b3261e;--badb:#fbe4e1;--ac:#0284c7;--acf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px}
+.mut{color:var(--mut);font-size:.92rem}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ac);color:var(--acf);border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:1.05rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:.95rem}
+.pill{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:3px 12px;font-variant-numeric:tabular-nums;font-weight:700}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.q{font-size:1.15rem;font-weight:700;margin:0 0 14px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1.5px solid var(--bd);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt b{min-width:1.3em}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.fb{margin-top:14px;border-left:5px solid;padding:12px 14px;border-radius:8px}
+.fb.ok{background:var(--okb);border-color:var(--ok)}.fb.bad{background:var(--badb);border-color:var(--bad)}
+.fb h3{margin:0 0 6px;font-size:1.05rem}.fb p{margin:5px 0}
+.pg{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:6px;padding:1px 9px;font-size:.9rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.st{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--card)}
+.st b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.tp{margin:12px 0}.tp .r{display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.tp .t{height:9px;background:var(--bd);border-radius:9px;overflow:hidden;margin-top:4px}.tp .t i{display:block;height:100%}
+.tag{font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D=`In terrestrial plants, how does atmospheric CO2 reach the chloroplasts of mesophyll tissue?|Diffusion through lenticels into xylem|Active transport across guard cell walls|Gaseous diffusion through open stomata|Absorption by root hair cells|C|64|CO2 enters directly from the atmosphere through stomata and goes to the mesophyll chloroplasts, while water comes from the soil through roots.
+Which condition is caused by an overactive immune system, with airway distress, no fever, and no contagion?|Acute bronchitis|Asthma|Pneumonia|Pulmonary tuberculosis|B|167|Asthma results from an overactive immune response to foreign substances in the lungs. It is non-contagious and usually occurs without fever.
+What is the net ATP gain from the Acetyl Co-A formation stage alone, per glucose molecule?|2 ATP|4 ATP|6 ATP|8 ATP|C|76|2 pyruvic acid give 2 Acetyl Co-A, 2 CO2 and 2 NADH+H+. Since 1 NADH+H+ = 3 ATP, the total is 6 ATP.
+How many CO2 molecules are released in the Krebs cycle per glucose molecule?|2|4|6|12|B|74-76|Two Acetyl Co-A entering the cycle release 4 CO2 (along with 6 NADH+H+, 2 FADH2 and 2 GTP).
+A patient coughs for 3 months a year for 2 consecutive years and cannot swallow solid food. Which disease is this?|Chronic bronchitis|Pulmonary tuberculosis|Advanced pneumonia|Bronchial asthma|A|168|Cough with sputum for three continuous months, recurring for two consecutive years, is classified as chronic bronchitis.
+Which internal factor, in excess, slows photosynthesis by clogging the leaves?|Inorganic potassium ions|Accumulated carbohydrates|Protoplasm in meristematic cells|Dissolved enzymes|B|69|If carbohydrates are not conducted away they clog the leaves, so the rate of photosynthesis falls.
+What prevents the trachea from collapsing during breathing?|Complete bony rings|Double pleura with fluid|Incomplete cartilage rings and smooth muscle|Muscular diaphragm fibres|C|162|The trachea is supported by incomplete rings of cartilage and smooth muscle.
+What is the optimum temperature range for photosynthesis?|0°C to 15°C|15°C to 20°C|22°C to 30°C|35°C to 45°C|C|68|The optimum is 22–30°C. It falls below 22°C or above 35°C, and stops completely at 0°C or above 45°C.
+Which bacterium is the primary cause of pneumonia?|Mycobacterium tuberculosis|Pneumococcus|Bacillus anthracis|Streptococcus pyogenes|B|169|Pneumonia is primarily caused by Pneumococcus bacteria, though other bacteria, viruses, fungi or saliva entering the trachea can also cause it.
+In the light-dependent phase, what do photons do to chlorophyll?|Reduce CO2 to 3-PGA|Excite it to drive photophosphorylation and water photolysis|Break down stroma starch|Fix atmospheric oxygen|B|65-66|Chlorophyll absorbs photons. The energy forms ATP (photophosphorylation) and splits water into oxygen, protons and electrons.
+What are the end-products of yeast anaerobic respiration?|Lactic acid and 38 ATP|Acetyl Co-A, CO2 and 6 ATP|Ethyl alcohol, CO2 and 2 ATP net|Oxaloacetic acid, water and 56 kCal|C|74, 76|Glucose is partially oxidised to ethyl alcohol, CO2 and a small yield of 2 ATP (56 kCal/mole).
+How do the human right and left lungs differ?|Right has 2 lobes, left has 3|Right has 3 lobes, left has 2|Right lacks pleura, left has double pleura|Right joins larynx, left joins pharynx|B|163|The right lung is three-lobed and the left is two-lobed. Both are enclosed by double-layered pleura containing pleural fluid.
+What happens to photosynthesis if atmospheric O2 rises above normal?|Rate increases proportionally|Rate stays unchanged|Rate decreases|Stomata open wider|C|69|A higher oxygen concentration decreases the rate of photosynthesis; lower oxygen increases it.
+Which test screens for TB through an intradermal hypersensitivity reaction?|CT scan of thorax|Mantoux (MT) skin test|Sputum cytology|MRI|B|170|TB can be diagnosed by sputum test, skin (MT) test, cyto- and histopathology, chest X-ray and DNA-based tests.
+How many GTP molecules form in total from one glucose in aerobic respiration?|1 GTP|2 GTP|4 GTP|6 GTP|B|75-76|Each Krebs turn yields 1 GTP per Acetyl Co-A. One glucose gives 2 Acetyl Co-A, so 2 GTP.
+What is the optimum temperature range for plant respiration?|5°C to 15°C|15°C to 20°C|20°C to 45°C|45°C to 60°C|C|77|Respiration slows below 20°C and above 45°C. The optimum range is 20–45°C.
+Which mineral deficiency causes yellowing leaves by blocking chlorophyll synthesis?|Potassium|Iron|Calcium|Phosphorus|B|69|Nitrogen and magnesium are part of chlorophyll, and without iron (Fe) a leaf cannot synthesise chlorophyll, so it turns yellow.
+What do the intercostal muscles and diaphragm do during inspiration?|Both contract; diaphragm moves down|Intercostals relax; diaphragm moves up|Intercostals contract; diaphragm moves up|Intercostals relax; diaphragm contracts and moves down|A|163-164|Both contract and the diaphragm moves downward. This expands the thoracic cavity and lowers the air pressure inside.
+Which Australian scientists discovered the C4 pathway in 1966?|Calvin and Benson|Blackman and Krebs|Hatch and Slack|Hill and Ochoa|C|67|M.D. Hatch and C.R. Slack discovered the 4-carbon (C4 / Hatch-Slack) pathway of CO2 reduction in 1966.
+Which symptoms accompany advanced lung cancer after metastasis?|High fever and rusty sputum|Bone pain, gland paralysis and jaundice|Pleural friction fluid|Swallowing inability with soft palate paralysis|B|171|Symptoms include dry cough, chest pain, hoarseness, weight loss, bone pain, weakness, gland paralysis and jaundice.
+How many net ATP per glucose when electron transport is bypassed in anaerobic glycolysis?|2 ATP|4 ATP|6 ATP|8 ATP|A|76|Oxidative phosphorylation does not occur in anaerobic respiration, so only 2 net ATP from glycolysis are obtained.
+What is the function of the soft palate during swallowing?|Vibrating to make sound|Closing the back of the nasal cavity|Filtering dust with cilia|Secreting hydrochloric acid|B|161|While swallowing, the soft palate closes the back of the nasal cavity so food cannot pass out through the nostrils.
+Why is the leaf boiled in alcohol in a water bath, not over a flame?|Alcohol oxidises starch|Alcohol is flammable, so direct heat is a fire hazard|Water bath stops CO2 dissolving|Flame inactivates iodine|B|71-72|Ethyl alcohol is volatile and inflammable. To avoid fire accidents, the tube is heated in a beaker of water instead of directly.
+Which part is lined with ciliated epithelium and mucus-secreting cells to trap dust?|Alveolar duct|Nasal passage and trachea lining|Epiglottis|Visceral pleura|B|161-162|The nasal passage and the inner layer of the trachea are covered with cilia and mucous membrane, which trap dust and germs.
+What is the first stable 4-carbon compound in C4 plants like maize?|3-Phosphoglyceric acid|Oxaloacetic acid (OAA)|RuBP|G3P|B|67|In the C4 (Hatch-Slack) cycle, the first stable product is the 4-carbon compound oxaloacetic acid.
+Which vaccine is given to infants to protect against tuberculosis?|DTP|BCG|MMR|OPV|B|171|Infants should be vaccinated with B.C.G. (Bacillus Calmette-Guérin) within one year of birth.
+Why does lime water turn milky when breath is bubbled through it?|Nitrogen reacts with calcium|CO2 reacts with calcium hydroxide to form insoluble calcium carbonate|Water vapour dilutes the lime|Oxygen forms calcium peroxide|B|166|Exhaled air has more CO2 than inhaled air. CO2 reacts with lime water (calcium hydroxide) to form a milky precipitate.
+How much ATP comes from oxidising the 6 NADH+H+ of the Krebs cycle?|12 ATP|16 ATP|18 ATP|24 ATP|C|76|Each NADH+H+ yields 3 ATP in the electron transport system, so 6 × 3 = 18 ATP.
+Which tissue has the lowest respiration rate?|Root tip meristem|Germinating embryo|Old non-meristematic cells|Floral bud meristem|C|77|Young, meristematic cells contain more protoplasm and respire faster than old cells.
+What precaution applies to medication for bronchial asthma?|Take high-dose steroids from quacks|Avoid quack treatment with high-dose steroids|Eliminate liquid diet|Immediate lobectomy|B|168|Quacks give high-dose steroids that bring instant relief but cause severe, long-lasting harm, so such treatment should be avoided.
+What is the average percentage of CO2 in the atmosphere?|20.95%|0.30%|0.033%|1.00%|C|65, 70|CO2 is about 0.03% (0.033%) of the atmosphere, while oxygen is 20.95%.
+How many ATP are invested in glycolysis before pyruvic acid forms?|1 ATP|2 ATP|4 ATP|6 ATP|B|74, 76|Glycolysis produces 4 ATP but uses 2, giving a net gain of 2 ATP.
+Which organ contains the epiglottis that blocks food from the trachea?|Pharynx|Larynx|Bronchus|Nasal cavity|B|162|The larynx lies below the pharynx, and the epiglottis acts as a lid over it during swallowing.
+Why is photosynthesis generally faster in aquatic plants than in land plants?|They absorb UV light underwater|Dissolved CO2 in water (0.3%) exceeds that in air (0.03%)|Their leaves have 10 times more stomata|Their mesophyll lacks chloroplast disintegration|B|65|CO2 is 0.03% in the atmosphere and 0.3% in water. More dissolved CO2 means a higher photosynthetic rate.
+What is the wall of a human alveolus made of?|Double ciliated columnar epithelium|One thin epithelial layer surrounded by capillaries|Smooth muscle with cartilage rings|Fibrocartilaginous pleura|B|163|Each alveolus wall is a single layer of thin epithelial tissue surrounded by a mesh of microscopic blood capillaries.
+Which wavelengths does chlorophyll absorb most efficiently for photosynthesis?|300–380 nm and 500–550 nm|400–480 nm and 680 nm|520–570 nm and 750 nm|600–620 nm only|B|68|Photosynthesis proceeds best in light of 400–480 nm (blue-violet) and 680 nm (red).
+What happens to stomatal guard cells in acute water scarcity?|They become hyper-turgid and burst|They become flaccid and close the pore|They deposit K+ to open wider|They turn into lenticels|B|68-69|In water scarcity the guard cells become flaccid, disrupting CO2 entry. In extreme scarcity enzymes become inactive and photosynthesis stops.
+Which symptom occurs in bronchitis but not in typical asthma?|Sudden whistling in the chest|Blue lips from lack of O2|Fever with chest pain and cough|Inward drawing of intercostal skin|C|167-168|Bronchitis brings fever, chest pain and difficulty eating solid food. Asthma patients usually have no fever.
+Why are chickpeas in Control Flask B soaked in 10% mercuric chloride?|To speed up glucose oxidation|To kill the seeds and stop respiration|To absorb CO2|To stain the seed coats purple|B|78|Mercuric chloride kills the living seed tissue, so no respiration occurs and no heat is generated in Flask B.
+Which stage of aerobic respiration occurs in the mitochondrial matrix, per recent data?|Glycolysis|Acetyl Co-A formation|Photolysis of water|Lactic fermentation|B|74|It was once assumed to occur in the cytoplasm, but latest data show Acetyl Co-A formation takes place in the mitochondrial matrix.
+How much energy is released by complete oxidation of one glucose in aerobic respiration?|56 kCal/mole|180 kCal/mole|686 kCal/mole|1200 kCal/mole|C|73|The aerobic respiration equation shows 686 kCal/mole released, stored as 38 ATP.
+Which respiratory disease spreads by drinking unpasteurised milk from infected cattle?|Pneumonia|Pulmonary tuberculosis|Bronchial asthma|Lung carcinoma|B|170|TB is caused by Mycobacterium tuberculosis; people who drink infected cow’s milk are prone to it.
+How does a higher CO2 concentration in the air affect plant respiration?|Faster|Slower|Unchanged|It switches to the C4 pathway|B|77|If CO2 in the surrounding air increases, the rate of cellular respiration becomes slower.
+Which structures exchange gases on the woody bark of mature stems?|Stomata|Guard cells|Lenticels|Hydathodes|C|159|Gas exchange in plants occurs through stomata on leaves and lenticels on the bark of mature stems.
+What is the net ATP yield per glucose in lactic acid fermentation?|2 ATP|4 ATP|8 ATP|38 ATP|A|76|Oxidative phosphorylation does not occur, so only the 2 net ATP of glycolysis are obtained.
+What happens to thoracic volume and air pressure during exhalation?|Volume increases, pressure falls below atmospheric|Volume decreases, pressure rises above atmospheric|Volume increases, pressure rises|Volume decreases, pressure falls|B|164|Muscles relax and the diaphragm rises, so thoracic volume decreases and pressure increases, forcing air out.
+Which inorganic ion acts as a catalyst for photosynthesis in mesophyll cells?|Sodium|Potassium|Iodine|Chlorine|B|69|Photosynthesis slows when potassium is short, because potassium acts as a catalyst in the process.
+Which method finally confirms lung cancer malignancy?|Spirometry|Cytopathology or histopathology|Sputum iodine staining|Tuberculin skin patch|B|172|X-ray, CT scan and MRI evaluate the early stage, but final confirmation needs cytopathology or histopathology.
+How many FADH2 molecules form in total from one glucose in aerobic respiration?|1 FADH2|2 FADH2|4 FADH2|6 FADH2|B|75-76|The Krebs cycle makes 1 FADH2 per Acetyl Co-A, so 2 FADH2 from two Acetyl Co-A.
+Why does cellular respiration continue around the clock in all living cells?|Mitochondria absorb photons day and night|Cells constantly need ATP to maintain life processes|Stomata stay permanently open|Roots make O2 in darkness|B|73, 159|Living cells always need energy for growth, repair, movement and maintenance, so respiration continues day and night.`
+.split("\n").map(l=>{const p=l.split("|");return{q:p[0],o:p.slice(1,5),a:"ABCD".indexOf(p[5]),pg:p[6],e:p[7]}});
+const T="PDCCDPSPDPCSPDCCPSPDCSPSPDSCCDPCSPSPPDCCCDCSCSPDCC";
+const TN={P:"Photosynthesis",C:"Cellular Respiration & ATP",S:"Respiratory System & Breathing",D:"Respiratory Diseases"};
+const $=document.getElementById("app");
+let i=0,res=[],t0=0,tm=null,done=false;
+const f=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function start(){i=0;res=[];show()}
+function home(){$.innerHTML=`<h1>Biology self-test</h1><div class="card"><p>Chapter 4 (Bioenergetics) and Chapter 7 (Exchange of Gases), Class IX-X.</p><p class="mut">50 multiple-choice questions, one at a time. After each answer you see whether you were right, the explanation and the textbook page. A timer runs on every question, starting when it appears and stopping when you answer. A report with your time, accuracy and weak topics follows the last question.</p><button class="btn" onclick="start()">Start now</button></div>`}
+function show(){
+ clearInterval(tm);const d=D[i],c=res.filter(r=>r.ok).length;done=false;t0=performance.now();
+ $.innerHTML=`<div class="top"><span>Question <b>${i+1}</b> of 50</span><span class="pill" id="tm">0:00</span><span>Score <b>${c}</b></span></div><div class="bar"><i style="width:${i*2}%"></i></div><div class="card"><p class="q">${d.q}</p>${d.o.map((o,k)=>`<button class="opt" onclick="pick(${k})"><b>${"ABCD"[k]}.</b><span>${o}</span></button>`).join("")}<div id="fb"></div></div>`;
+ tm=setInterval(()=>{const e=document.getElementById("tm");if(e&&!done)e.textContent=f((performance.now()-t0)/1000)},250);
+}
+function pick(k){
+ if(done)return;done=true;clearInterval(tm);
+ const s=(performance.now()-t0)/1000,d=D[i],ok=k===d.a;res.push({ok,s,t:T[i]});
+ document.getElementById("tm").textContent=f(s);
+ document.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===d.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
+ const last=i===49;
+ document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><h3>${ok?"✓ Correct":"✗ Incorrect"}</h3>${ok?"":`<p>Correct answer: <b>${"ABCD"[d.a]}. ${d.o[d.a]}</b></p>`}<p>${d.e}</p><p><span class="pg">Textbook page ${d.pg}</span> <span class="mut">Time on this question: ${f(s)}</span></p></div><p><button class="btn" onclick="nxt()">${last?"Finish and see report":"Next question"}</button></p>`;
+ document.getElementById("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function nxt(){if(i<49){i++;show();window.scrollTo(0,0)}else report()}
+function report(){
+ const n=res.length,c=res.filter(r=>r.ok).length,tot=res.reduce((a,r)=>a+r.s,0),pc=Math.round(c/n*100);
+ const tp=Object.keys(TN).map(k=>{const r=res.filter(x=>x.t===k),g=r.filter(x=>x.ok).length,p=Math.round(g/r.length*100);return{k,g,n:r.length,p}}).sort((a,b)=>a.p-b.p);
+ const lv=p=>p<60?["Weak","var(--bad)"]:p<80?["Fair","#b7791f"]:["Strong","var(--ok)"];
+ const weak=tp.filter(x=>x.p<80);
+ $.innerHTML=`<h1>Your report</h1><div class="stats"><div class="st"><b>${c} / ${n}</b>Correct answers</div><div class="st"><b>${pc}%</b>Correct percentage</div><div class="st"><b>${f(tot)}</b>Total time spent</div><div class="st"><b>${f(tot/n)}</b>Average time per question</div></div><div class="card"><h3 style="margin-top:0">Topic-wise performance</h3>${tp.map(x=>{const[l,col]=lv(x.p);return`<div class="tp"><div class="r"><span>${TN[x.k]} (${x.g}/${x.n})</span><span class="tag" style="color:${col}">${x.p}% ${l}</span></div><div class="t"><i style="width:${x.p}%;background:${col}"></i></div></div>`}).join("")}<p>${weak.length?`<b>Revise first:</b> ${weak.map(x=>TN[x.k]).join(", ")}.`:"Strong across every topic. Keep practising to stay sharp."}</p><p class="mut">Weak is below 60%, fair is 60–79%, strong is 80% or more.</p></div><p><button class="btn" onclick="start()">Retake the test</button></p>`;
+ window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
