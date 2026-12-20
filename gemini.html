@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Biology Quiz - Chapters 4 & 7 (Class IX-X)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+  }
+  .container {
+    width: 100%;
+    max-width: 760px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 20px; }
+  }
+  .hidden { display: none !important; }
+
+  /* Start Screen */
+  .start-screen {
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin: 0 auto 28px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .info-box .label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .info-box .value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 2px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+  .btn-lg {
+    font-size: 1.1rem;
+    padding: 15px 40px;
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover {
+    background: #f8fafc;
+  }
+
+  /* Quiz Header */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .progress-meta {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .progress-meta span {
+    color: var(--text);
+  }
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+  }
+  .timer-pill.running {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+  }
+  .timer-pill.stopped {
+    background: #f8fafc;
+    color: #475569;
+  }
+  .progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Question */
+  .topic-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4338ca;
+    background: #e0e7ff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .question-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+    line-height: 1.45;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.98rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .option-btn:disabled {
+    cursor: default;
+  }
+  .option-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    color: #fff;
+  }
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+  .option-btn.dim {
+    opacity: 0.65;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .feedback-box.correct {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+  }
+  .feedback-box.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+  }
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .feedback-box.correct .feedback-title { color: #166534; }
+  .feedback-box.wrong .feedback-title { color: #991b1b; }
+  .page-badge {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.12);
+    color: #0f172a;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .feedback-source {
+    font-size: 0.88rem;
+    color: #334155;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .feedback-explanation {
+    font-size: 0.95rem;
+    color: #1e293b;
+  }
+  .quiz-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  /* Report Screen */
+  .report-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #eff6ff;
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .score-circle .pct {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .score-circle .sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-card .stat-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .stat-card .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  .weak-area-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .weak-area-box.great {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+  .topic-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 28px;
+    font-size: 0.92rem;
+  }
+  .topic-table th, .topic-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .topic-table th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #475569;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .status-strong { background: #dcfce7; color: #166534; }
+  .status-avg { background: #fef3c7; color: #92400e; }
+  .status-weak { background: #fee2e2; color: #991b1b; }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: #fff;
+  }
+  .review-item .q-head {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .review-item .ans-row {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+  .text-red { color: #b91c1c; font-weight: 600; }
+  .text-green { color: #15803d; font-weight: 600; }
+  .report-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Start Screen -->
+  <div id="start-screen" class="card start-screen">
+    <div class="badge">Class IX–X • Biology</div>
+    <h1>Interactive Biology Quiz</h1>
+    <p class="subtitle">
+      Test yourself on Chapters 4 (Bioenergetics) &amp; 7 (Exchange of Gases) with instant feedback, textbook page references, and an automatic per-question timer.
+    </p>
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="label">Total Questions</div>
+        <div class="value">50 MCQs</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Feedback Mode</div>
+        <div class="value">Instant + Book Page</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Timer</div>
+        <div class="value">Auto per Question</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Final Report</div>
+        <div class="value">Time &amp; Weak Areas</div>
+      </div>
+    </div>
+    <button id="start-btn" class="btn btn-primary btn-lg">Start Now</button>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="quiz-header">
+      <div class="progress-meta">
+        Question <span id="q-current">1</span> of <span id="q-total">50</span> &nbsp;|&nbsp;
+        Score: <span id="live-score">0</span>
+      </div>
+      <div id="timer-pill" class="timer-pill running">
+        <span>&#9201;</span>
+        <span id="question-timer">00:00</span>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div id="progress-bar" class="progress-bar-fill"></div>
+    </div>
+
+    <div id="topic-tag" class="topic-tag">Topic</div>
+    <div id="question-text" class="question-text">Loading question...</div>
+    <div id="options-list" class="options-list"></div>
+
+    <div id="feedback-box" class="feedback-box hidden">
+      <div class="feedback-title">
+        <span id="feedback-status">Result</span>
+        <span id="feedback-page" class="page-badge">Book Page</span>
+      </div>
+      <div id="feedback-source" class="feedback-source"></div>
+      <div id="feedback-explanation" class="feedback-explanation"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button id="next-btn" class="btn btn-primary hidden">Next Question &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Report Screen -->
+  <div id="report-screen" class="card hidden">
+    <div class="report-header">
+      <div class="badge">Examination Complete</div>
+      <h1>Performance Report</h1>
+      <div class="score-circle">
+        <div id="report-pct" class="pct">0%</div>
+        <div id="report-fraction" class="sub">0 / 50</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div id="report-correct" class="stat-val">0</div>
+        <div class="stat-label">Correct Answers</div>
+      </div>
+      <div class="stat-card">
+        <div id="report-wrong" class="stat-val">0</div>
+        <div class="stat-label">Wrong Answers</div>
+      </div>
+      <div class="stat-card">
+        <div id="report-total-time" class="stat-val">00:00</div>
+        <div class="stat-label">Total Time Spent</div>
+      </div>
+      <div class="stat-card">
+        <div id="report-avg-time" class="stat-val">0s</div>
+        <div class="stat-label">Avg Time / Question</div>
+      </div>
+    </div>
+
+    <div class="section-title">Topic-Wise Weak Areas</div>
+    <div id="weak-area-box" class="weak-area-box"></div>
+
+    <div class="section-title">Topic-Wise Breakdown</div>
+    <table class="topic-table">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Score</th>
+          <th>Accuracy</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="topic-tbody"></tbody>
+    </table>
+
+    <div id="missed-section" class="hidden">
+      <div class="section-title">Review Missed Questions</div>
+      <div id="review-list" class="review-list"></div>
+    </div>
+
+    <div class="report-actions">
+      <button id="restart-btn" class="btn btn-primary">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    id: 1,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Mechanism & Phases)",
+    q: "In terrestrial green plants, through which mechanism does carbon dioxide from the atmosphere specifically reach the chloroplasts of mesophyll tissue?",
+    options: [
+      "Diffusion through lenticels into xylem vessels",
+      "Active transport across epidermal guard cell walls",
+      "Gaseous diffusion through open stomata",
+      "Direct absorption through root hair cell membranes"
+    ],
+    ans: 2,
+    bookPage: "Page 64",
+    ref: "Section 4.2 - Photosynthesis",
+    exp: "Terrestrial green plants absorb water from soil through roots to mesophyll chloroplasts, while CO₂ is absorbed directly from the atmosphere through stomata and sent to the mesophyll chloroplasts."
+  },
+  {
+    id: 2,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "Which respiratory condition is specifically characterized by an overactive immune system triggering severe airway distress without fever or contagious transmission?",
+    options: [
+      "Acute Bronchitis",
+      "Asthma",
+      "Pneumonia",
+      "Pulmonary Tuberculosis"
+    ],
+    ans: 1,
+    bookPage: "Page 167",
+    ref: "Section 7.3.1 - Asthma",
+    exp: "Asthma occurs due to an overactive immune system when foreign substances enter the lungs. It is non-contagious, non-microbe borne, and usually occurs without fever."
+  },
+  {
+    id: 3,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "What is the net gain of ATP molecules produced directly and indirectly from one molecule of glucose during the Acetyl Co-A formation stage alone in aerobic respiration?",
+    options: ["2 ATP", "4 ATP", "6 ATP", "8 ATP"],
+    ans: 2,
+    bookPage: "Page 76",
+    ref: "Table 4.06 - Aerobic Respiration Process",
+    exp: "In Acetyl Co-A formation, 2 molecules of pyruvic acid yield 2 molecules of Acetyl Co-A, 2 CO₂, and 2 NADH+H⁺. Since 1 NADH+H⁺ = 3 ATP, the 2 NADH+H⁺ produce 6 ATP in total."
+  },
+  {
+    id: 4,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "During complete oxidation of one glucose molecule in aerobic respiration, how many total molecules of carbon dioxide (CO₂) are released specifically inside the matrix/reactions of the Krebs cycle?",
+    options: ["2 molecules", "4 molecules", "6 molecules", "12 molecules"],
+    ans: 1,
+    bookPage: "Page 74-76",
+    ref: "Stage 3: Krebs Cycle & Table 4.06",
+    exp: "From two molecules of Acetyl Co-A entering the Krebs cycle, exactly 4 molecules of CO₂ are produced (along with 6 NADH+H⁺, 2 FADH₂, and 2 GTP)."
+  },
+  {
+    id: 5,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "A patient suffering from continuous cough for 3 months each year over 2 consecutive years, unable to swallow solid food, is clinically classified with which disease?",
+    options: [
+      "Chronic Bronchitis",
+      "Pulmonary Tuberculosis",
+      "Advanced Pneumonia",
+      "Bronchial Asthma"
+    ],
+    ans: 0,
+    bookPage: "Page 168",
+    ref: "Section 7.3.2 - Bronchitis",
+    exp: "If phlegm or sputum comes out with cough for continuous three months and if this disease attacks consecutively for two years, it is classified as chronic bronchitis."
+  },
+  {
+    id: 6,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "Which internal factor, when present in excessive amounts, directly slows down the rate of photosynthesis by clogging mesophyll transport pathways?",
+    options: [
+      "Inorganic potassium ions",
+      "Accumulated carbohydrates",
+      "Protoplasm in meristematic cells",
+      "Solubilized intracellular enzymes"
+    ],
+    ans: 1,
+    bookPage: "Page 69",
+    ref: "Section 4.2.4(b) - Internal Factors (Carbohydrates)",
+    exp: "If the conduction of carbohydrates is low, carbohydrates become clogged in leaves. In the evening, the rate of photosynthesis is low due to accumulation of earlier produced carbohydrates."
+  },
+  {
+    id: 7,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Human Respiratory Anatomy",
+    q: "In human lungs, what structural feature prevents the trachea from collapsing during continuous rhythmic inhalation and exhalation?",
+    options: [
+      "Complete bony calcified rings",
+      "Double-layered pleura membrane with fluid",
+      "Incomplete rings of cartilage and smooth muscles",
+      "Muscular umbrella-shaped diaphragm fibers"
+    ],
+    ans: 2,
+    bookPage: "Page 162",
+    ref: "Section 7.2.1(4) - Trachea",
+    exp: "The trachea is a hollow tube extending downwards into the thoracic cavity, supported by incomplete rings of cartilage and smooth muscles."
+  },
+  {
+    id: 8,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "What is the optimal atmospheric temperature range required for maximum photosynthetic yield in standard C3 plants?",
+    options: ["0°C to 15°C", "15°C to 20°C", "22°C to 30°C", "35°C to 45°C"],
+    ans: 2,
+    bookPage: "Page 68",
+    ref: "Section 4.2.4(a) - Temperature Factor",
+    exp: "The optimum temperature for photosynthesis is from 22°C to 30°C. Below 22°C or above 35°C, the rate of photosynthesis decreases, while at 0°C or above 45°C it stops completely."
+  },
+  {
+    id: 9,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "Which microorganism is identified as the primary causative bacterial agent of classic lobar pneumonia in humans?",
+    options: [
+      "Mycobacterium tuberculosis",
+      "Pneumococcus bacteria",
+      "Bacillus anthracis",
+      "Streptococcus pyogenes"
+    ],
+    ans: 1,
+    bookPage: "Page 169",
+    ref: "Section 7.3.3 - Pneumonia",
+    exp: "Pneumonia is primarily caused by Pneumococcus bacteria, though it may also be caused by other bacteria, viruses, fungi, or accidental entry of saliva into the trachea."
+  },
+  {
+    id: 10,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Mechanism & Phases)",
+    q: "In the light-dependent phase of photosynthesis, what primary role do photons play regarding chlorophyll molecules?",
+    options: [
+      "Direct reduction of carbon dioxide into 3-PGA",
+      "Excitation to drive photophosphorylation and water photolysis",
+      "Enzymatic breakdown of starch stored in stroma",
+      "Fixation of atmospheric oxygen into mesophyll cells"
+    ],
+    ans: 1,
+    bookPage: "Page 65-66",
+    ref: "Section 4.2.1(1) - Light Dependent Phase",
+    exp: "Chlorophyll molecules absorb photons from light. With photon energy, ATP is formed via photophosphorylation and water undergoes photolysis to release oxygen, protons, and electrons."
+  },
+  {
+    id: 11,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "In anaerobic respiration of yeast, what are the final chemical end-products generated from incomplete reduction of pyruvic acid?",
+    options: [
+      "Lactic acid and 38 ATP",
+      "Acetyl Co-A, CO₂, and 6 ATP",
+      "Ethyl alcohol, CO₂, and 2 ATP net yield",
+      "Oxaloacetic acid, water, and 56 kCal energy"
+    ],
+    ans: 2,
+    bookPage: "Page 74, 76",
+    ref: "Section 4.3.1(2) & Stages of Anaerobic Respiration",
+    exp: "In anaerobic respiration (as in yeast), glucose is partially oxidised into ethyl alcohol (C₂H₅OH), CO₂, and a small energy yield equivalent to 2 ATP (56 kCal/Mole)."
+  },
+  {
+    id: 12,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Human Respiratory Anatomy",
+    q: "What structural asymmetry exists between the right and left lungs of the human respiratory system?",
+    options: [
+      "Right lung has 2 lobes; left lung has 3 lobes",
+      "Right lung has 3 lobes; left lung has 2 lobes",
+      "Right lung lacks pleura; left lung possesses double pleura",
+      "Right lung connects to larynx; left lung connects to pharynx"
+    ],
+    ans: 1,
+    bookPage: "Page 163",
+    ref: "Section 7.2.1(6) - Lungs",
+    exp: "The human right lung is three-lobed and the left lung is two-lobed. Both are enclosed by the double-layered pleural membrane containing pleural fluid."
+  },
+  {
+    id: 13,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "What happens to the rate of photosynthesis if the atmospheric oxygen (O₂) concentration is significantly increased above normal ambient levels?",
+    options: [
+      "The rate increases proportionally",
+      "The rate remains completely unchanged",
+      "The rate decreases",
+      "Stomata open wider to accelerate photolysis"
+    ],
+    ans: 2,
+    bookPage: "Page 69",
+    ref: "Section 4.2.4(a) - Oxygen Factor",
+    exp: "If the concentration of oxygen increases in the atmosphere, the rate of photosynthesis decreases. Conversely, decreasing oxygen concentration increases the photosynthetic rate."
+  },
+  {
+    id: 14,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "Which diagnostic test provides early screening for Tuberculosis infection via an intradermal hypersensitivity reaction?",
+    options: [
+      "CT Scan of thorax",
+      "Mantoux / MT Skin Test",
+      "Sputum Cytology Test",
+      "Magnetic Resonance Imaging"
+    ],
+    ans: 1,
+    bookPage: "Page 170",
+    ref: "Section 7.3.4 - Tuberculosis (Diagnosis)",
+    exp: "Tuberculosis can be diagnosed by sputum test, skin test (MT test), cyto- and histopathology test, chest X-ray, and modern DNA-based tests."
+  },
+  {
+    id: 15,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "How many net molecules of GTP (Guanosine triphosphate) are generated in total from the complete oxidation of one molecule of glucose across all stages of aerobic respiration?",
+    options: ["1 GTP", "2 GTP", "4 GTP", "6 GTP"],
+    ans: 1,
+    bookPage: "Page 75-76",
+    ref: "Stage 3: Krebs Cycle & Table 4.06",
+    exp: "Each turn of the Krebs cycle produces 1 GTP from 1 Acetyl Co-A. Since 1 glucose yields 2 Acetyl Co-A molecules, 2 GTP molecules are produced in total during Krebs cycle."
+  },
+  {
+    id: 16,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Respiration Factors & Experiments",
+    q: "In plant tissue cellular respiration, what is the optimum environmental temperature range for maximum enzymatic respiratory activity?",
+    options: ["5°C to 15°C", "15°C to 20°C", "20°C to 45°C", "45°C to 60°C"],
+    ans: 2,
+    bookPage: "Page 77",
+    ref: "Section 4.3.2(a) - External Factors (Temperature)",
+    exp: "The rate of cellular respiration becomes low at temperatures below 20°C and above 45°C. The optimum temperature range for respiration is from 20°C to 45°C."
+  },
+  {
+    id: 17,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "Which specific mineral nutrient deficiency causes interveinal chlorosis (yellowing of leaves) by preventing chlorophyll synthesis?",
+    options: ["Potassium", "Iron", "Calcium", "Phosphorus"],
+    ans: 1,
+    bookPage: "Page 69",
+    ref: "Section 4.2.4(a) - Mineral Nutrient Elements",
+    exp: "Nitrogen and magnesium are key constituents of chlorophyll. A leaf cannot synthesize chlorophyll in the absence of iron (Fe), causing leaves to become yellow."
+  },
+  {
+    id: 18,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Breathing Mechanics & Gas Exchange",
+    q: "During forceful inspiration in humans, what simultaneous mechanical actions occur in the intercostal muscles and diaphragm?",
+    options: [
+      "Intercostal muscles contract, diaphragm contracts and moves downward",
+      "Intercostal muscles relax, diaphragm expands and moves upward",
+      "Intercostal muscles contract, diaphragm expands and moves upward",
+      "Intercostal muscles relax, diaphragm contracts and moves downward"
+    ],
+    ans: 0,
+    bookPage: "Page 163-164",
+    ref: "Section 7.2.2 - Breathing & Figure 7.05",
+    exp: "During inspiration, intercostal muscles contract and the diaphragm contracts (moving downwards). This expands the thoracic cavity volume and lowers intra-thoracic air pressure."
+  },
+  {
+    id: 19,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Mechanism & Phases)",
+    q: "Who were the Australian scientists that discovered the C4 dicarboxylic acid pathway of carbon dioxide fixation in 1966?",
+    options: [
+      "M.E. Calvin and A.A. Benson",
+      "F.F. Blackman and Sir Hans Krebs",
+      "M.D. Hatch and C.R. Slack",
+      "Robert Hill and Severo Ochoa"
+    ],
+    ans: 2,
+    bookPage: "Page 67",
+    ref: "Section 4.2.1(2b) - C4 Cycle",
+    exp: "In 1966, Australian scientists M.D. Hatch and C.R. Slack discovered the alternative 4-carbon pathway of CO₂ reduction (Hatch and Slack / C4 pathway)."
+  },
+  {
+    id: 20,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "Which characteristic symptom is typically associated with advanced Lung Cancer due to metastasis to surrounding bony structures or liver tissue?",
+    options: [
+      "Sudden high fever with rusty brown sputum",
+      "Bone pain, paralysis of glands, and jaundice",
+      "Formation of pleural membrane fluid friction",
+      "Swallowing inability with soft palate paralysis"
+    ],
+    ans: 1,
+    bookPage: "Page 171",
+    ref: "Section 7.3.5 - Lung Cancer (Symptoms)",
+    exp: "Symptoms of lung cancer include dry cough, chest pain, voice hoarseness, weight loss, bone pain, weakness, gland paralysis, and jaundice."
+  },
+  {
+    id: 21,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "How many net ATP molecules are produced per molecule of glucose when electron transport is completely bypassed during anaerobic glycolysis?",
+    options: ["2 ATP", "4 ATP", "6 ATP", "8 ATP"],
+    ans: 0,
+    bookPage: "Page 76",
+    ref: "Stages of Anaerobic Respiration - Stage 2",
+    exp: "Because oxidative phosphorylation / electron transport does not take place in anaerobic respiration, only 2 net ATP molecules are produced from glycolysis."
+  },
+  {
+    id: 22,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Human Respiratory Anatomy",
+    q: "What is the primary function of the soft palate located at the back of the roof of the human mouth during deglutition (swallowing)?",
+    options: [
+      "Vibrating to produce vocal sound waves",
+      "Closing the backside of the nasal cavity to prevent food entry",
+      "Filtering dust particles using active ciliary beating",
+      "Secreting hydrochloric acid to sanitize food"
+    ],
+    ans: 1,
+    bookPage: "Page 161",
+    ref: "Section 7.2.1(2) - Pharynx",
+    exp: "When swallowing food or drink, the soft palate closes the backside of the nasal cavity so that food cannot pass out through the nostrils."
+  },
+  {
+    id: 23,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "In the leaf dark-phase experiment, why is a plucked green leaf boiled in 95% ethyl alcohol inside a water bath rather than over direct flame?",
+    options: [
+      "Alcohol oxidizes starch directly at room temperature",
+      "Alcohol is highly flammable and direct heating poses an explosion hazard",
+      "Water bath prevents carbon dioxide from dissolving into mesophyll",
+      "Direct flame inactivates iodine indicator molecules"
+    ],
+    ans: 1,
+    bookPage: "Page 71-72",
+    ref: "Activity 1 & 2 Precautions",
+    exp: "Ethyl alcohol is volatile and inflammable. To avoid fire accidents, the test tube containing alcohol and leaf is heated in a water beaker instead of applying direct heat."
+  },
+  {
+    id: 24,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Human Respiratory Anatomy",
+    q: "Which structural component of the human respiratory passage is lined with ciliated epithelium and mucus-secreting goblet cells to trap airborne dust?",
+    options: [
+      "Alveolar duct lumen",
+      "Nasal passage and Trachea inner lining",
+      "Epiglottis muscular fold",
+      "Outer layer of visceral pleura"
+    ],
+    ans: 1,
+    bookPage: "Page 161-162",
+    ref: "Section 7.2.1(1 & 4) - Nasal Passage & Trachea",
+    exp: "The front side of the nasal passage and inner layer of trachea are covered with cilia and mucous membrane. Cilia together with mucous trap foreign dust and germs."
+  },
+  {
+    id: 25,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Mechanism & Phases)",
+    q: "What is the first 4-carbon stable intermediate compound synthesized during carbon dioxide reduction in C4 plants like sugarcane and maize?",
+    options: [
+      "3-Phosphoglyceric acid (PGA)",
+      "Oxaloacetic acid (OAA)",
+      "Ribulose-1,5-bisphosphate (RuBP)",
+      "Glyceraldehyde-3-phosphate (G3P)"
+    ],
+    ans: 1,
+    bookPage: "Page 67",
+    ref: "Section 4.2.1(2b) - C4 Cycle",
+    exp: "In the C4 cycle (Hatch & Slack pathway), the first stable substance formed is the 4-carbon compound Oxaloacetic acid."
+  },
+  {
+    id: 26,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "Which vaccine is routinely administered to infants within one year of birth to grant immunity against Tuberculosis?",
+    options: ["DTP Vaccine", "BCG Vaccine", "MMR Vaccine", "Polio Drops (OPV)"],
+    ans: 1,
+    bookPage: "Page 171",
+    ref: "Section 7.3.4 - Tuberculosis (Prevention)",
+    exp: "To prevent tuberculosis, infants should be vaccinated with B.C.G. (Bacillus Calmette-Guérin) within one year after birth."
+  },
+  {
+    id: 27,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Breathing Mechanics & Gas Exchange",
+    q: "In an experiment testing exhaled air composition, why does clear lime water turn milky when human breath is bubbled through it?",
+    options: [
+      "Exhaled nitrogen reacts with calcium ions",
+      "Carbon dioxide reacts with calcium hydroxide forming insoluble calcium carbonate",
+      "Exhaled water vapor dilutes lime minerals",
+      "Oxygen gas oxidizes lime water into calcium peroxide"
+    ],
+    ans: 1,
+    bookPage: "Page 166",
+    ref: "Section 7.2.2 - Experiment (Figure 7.06)",
+    exp: "Exhaled air contains a higher concentration of CO₂ than inhaled air. CO₂ reacts with clear lime water (calcium hydroxide) to form a milky precipitate."
+  },
+  {
+    id: 28,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "What is the exact equivalent total yield of ATP molecules produced from the oxidation of 6 molecules of NADH+H⁺ generated during the Krebs cycle?",
+    options: ["12 ATP", "16 ATP", "18 ATP", "24 ATP"],
+    ans: 2,
+    bookPage: "Page 76",
+    ref: "Table 4.06 - Aerobic Respiration Process",
+    exp: "Each NADH+H⁺ molecule yields 3 ATP molecules in the Electron Transport System. Therefore, 6 NADH+H⁺ produced in Krebs cycle yield 6 × 3 = 18 ATP."
+  },
+  {
+    id: 29,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Respiration Factors & Experiments",
+    q: "Which tissue in aging plant organs displays the lowest relative rate of cellular respiration?",
+    options: [
+      "Tip of root meristem",
+      "Germinating seed embryo",
+      "Old non-meristematic cells",
+      "Floral bud apical meristem"
+    ],
+    ans: 2,
+    bookPage: "Page 77",
+    ref: "Section 4.3.2(b) - Age of Cells",
+    exp: "Young cells (especially in meristematic tissue) contain a greater amount of protoplasm, causing respiration at a higher speed than in old cells."
+  },
+  {
+    id: 30,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "What specific preventive measure should be strictly observed regarding medication for patients diagnosed with Bronchial Asthma?",
+    options: [
+      "Administering high-dose steroid treatments from quacks",
+      "Avoiding quack treatments involving high-dose steroids",
+      "Completely eliminating liquid diet intake",
+      "Performing immediate pulmonary lobectomy surgery"
+    ],
+    ans: 1,
+    bookPage: "Page 168",
+    ref: "Section 7.3.1 - Asthma (Prevention)",
+    exp: "Quacks treat asthma patients with high dose steroids which give instant relief but cause severe long-lasting negative health consequences; such treatments should be avoided."
+  },
+  {
+    id: 31,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "What is the average proportion of carbon dioxide gas present in normal ambient dry atmosphere?",
+    options: ["20.95%", "0.30%", "0.033%", "1.00%"],
+    ans: 2,
+    bookPage: "Page 65, 70",
+    ref: "Section 4.2 & Section 4.2.5",
+    exp: "The concentration of carbon dioxide in the atmosphere is listed as 0.03% (or 0.033% in atmospheric balance discussions), while oxygen is 20.95%."
+  },
+  {
+    id: 32,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "During glycolysis, how many ATP molecules are directly consumed/invested to phosphorylate glucose before pyruvic acid is formed?",
+    options: ["1 ATP", "2 ATP", "4 ATP", "6 ATP"],
+    ans: 1,
+    bookPage: "Page 74, 76",
+    ref: "Stage 1: Glycolysis & Table 4.06",
+    exp: "In glycolysis, 4 molecules of ATP are produced, but 2 molecules of ATP are used up during the breakdown of glucose into pyruvic acid, leaving a net gain of 2 direct ATP."
+  },
+  {
+    id: 33,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Human Respiratory Anatomy",
+    q: "Which respiratory system organ contains the epiglottis flap that prevents food entry into the trachea during swallowing?",
+    options: ["Pharynx", "Larynx", "Bronchus", "Nasal Cavity"],
+    ans: 1,
+    bookPage: "Page 162",
+    ref: "Section 7.2.1(3) - Larynx",
+    exp: "The larynx is situated below the pharynx. A flap of soft tissue at the back of the tongue called the epiglottis acts as a lid over the larynx during swallowing."
+  },
+  {
+    id: 34,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "Why is the rate of photosynthesis in aquatic plants generally higher than that in terrestrial land plants?",
+    options: [
+      "Aquatic plants absorb direct ultraviolet light under water",
+      "Dissolved CO₂ concentration in water (0.3%) is higher than in air (0.03%)",
+      "Water leaves contain 10 times more stomata per unit area",
+      "Aquatic mesophyll lacks chloroplast disintegration"
+    ],
+    ans: 1,
+    bookPage: "Page 65",
+    ref: "Section 4.2 - Photosynthesis",
+    exp: "The presence of CO₂ in atmosphere and water is 0.03% and 0.3% respectively. Because dissolved CO₂ in water is higher, aquatic plants have a higher photosynthetic rate."
+  },
+  {
+    id: 35,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Human Respiratory Anatomy",
+    q: "What is the histological structural composition of an individual human alveolus wall where gaseous exchange occurs?",
+    options: [
+      "Double layer of ciliated columnar epithelium",
+      "Single layer of delicate epithelial tissue surrounded by capillaries",
+      "Smooth muscle fibers reinforced by cartilage rings",
+      "Fibrocartilaginous pleura membrane"
+    ],
+    ans: 1,
+    bookPage: "Page 163",
+    ref: "Section 7.2.1(6) - Lungs / Air Sacks",
+    exp: "Each alveolus wall is composed of a single layer of thin epithelial tissue, surrounded by a meshwork of microscopic blood capillaries."
+  },
+  {
+    id: 36,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Mechanism & Phases)",
+    q: "Which wavelength spectrum ranges of visible light are absorbed most efficiently by chlorophyll for photosynthesis?",
+    options: [
+      "300nm-380nm and 500nm-550nm",
+      "400nm-480nm and 680nm",
+      "520nm-570nm and 750nm",
+      "600nm-620nm only"
+    ],
+    ans: 1,
+    bookPage: "Page 68",
+    ref: "Section 4.2.3 - Role of Light in Photosynthesis",
+    exp: "Photosynthesis is generally carried out well with light of wavelength between 400nm-480nm (blue-violet) and 680nm (red)."
+  },
+  {
+    id: 37,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "What physical change occurs to stomatal guard cells when a plant suffers from acute water scarcity?",
+    options: [
+      "Guard cells become hyper-turgid and burst",
+      "Guard cells become flaccid, closing the stomatal pore",
+      "Guard cells deposit potassium ions to open pores wider",
+      "Guard cells transform into lenticel woody tissue"
+    ],
+    ans: 1,
+    bookPage: "Page 68-69",
+    ref: "Section 4.2.4(a) - Water Factor",
+    exp: "In scarcity of water, guard cells of stomata become flaccid, disrupting CO₂ entry. In excessive scarcity, enzymes become inactivated and photosynthesis stops."
+  },
+  {
+    id: 38,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "Which symptom is characteristic of Bronchitis infection but absent in typical non-infectious Asthma cases?",
+    options: [
+      "Sudden whistle sound in chest",
+      "Lip turning blue due to lack of O₂",
+      "Fever accompanying chest pain and cough",
+      "Drawing inward of intercostal skin"
+    ],
+    ans: 2,
+    bookPage: "Page 167-168",
+    ref: "Section 7.3.1 vs 7.3.2 - Asthma vs Bronchitis Symptoms",
+    exp: "Bronchitis presents with fever, chest pain, and inability to eat solid food. In contrast, Asthma patients usually have no fever."
+  },
+  {
+    id: 39,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Respiration Factors & Experiments",
+    q: "In an experiment verifying heat release during respiration, why are germinated chickpeas in Control Flask B soaked in 10% mercuric chloride solution?",
+    options: [
+      "To accelerate glucose oxidation inside seeds",
+      "To kill seeds/microbes and prevent cellular respiration",
+      "To absorb carbon dioxide gas produced by seeds",
+      "To stain seed coats deep purple for visual tracking"
+    ],
+    ans: 1,
+    bookPage: "Page 78",
+    ref: "Section 4.3.3 - Activity (Figure 4.07)",
+    exp: "Soaking chickpeas in 10% mercuric chloride solution kills the living seed tissues, stopping cellular respiration so no heat is generated in Flask B."
+  },
+  {
+    id: 40,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "Which stage of aerobic cellular respiration takes place strictly within the fluid matrix of the mitochondria according to recent biochemical data?",
+    options: [
+      "Glycolysis",
+      "Acetyl Co-A formation",
+      "Photolysis of water",
+      "Lactic fermentation"
+    ],
+    ans: 1,
+    bookPage: "Page 74",
+    ref: "Stage-2: Acetyl Co-A formation",
+    exp: "Previously assumed to occur in the cytoplasm, latest data show that Acetyl Co-A formation takes place in the matrix of mitochondria."
+  },
+  {
+    id: 41,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "What total energy in kilocalories per mole is released during the complete oxidation of one glucose molecule in aerobic respiration?",
+    options: ["56 kCal / Mole", "180 kCal / Mole", "686 kCal / Mole", "1200 kCal / Mole"],
+    ans: 2,
+    bookPage: "Page 73",
+    ref: "Section 4.3.1(1) - Aerobic Respiration Equation",
+    exp: "The chemical equation for aerobic respiration indicates complete oxidation of glucose releases 686 kCal / Mole of energy (stored as 38 ATP)."
+  },
+  {
+    id: 42,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "Which human respiratory disease is primarily transmitted by consuming unpasteurized milk from infected cattle?",
+    options: ["Pneumonia", "Pulmonary Tuberculosis", "Bronchial Asthma", "Lung Carcinoma"],
+    ans: 1,
+    bookPage: "Page 170",
+    ref: "Section 7.3.4 - Tuberculosis (Causes)",
+    exp: "Tuberculosis is caused by Mycobacterium tuberculosis; people drinking infected cow's milk or coming in contact with infected skin are prone to developing it."
+  },
+  {
+    id: 43,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Respiration Factors & Experiments",
+    q: "What happens to the rate of respiration in plant cells if the concentration of carbon dioxide in the surrounding atmosphere is increased?",
+    options: [
+      "Respiration rate becomes faster",
+      "Respiration rate becomes slower",
+      "Respiration rate remains unchanged",
+      "Respiration switches instantly to C4 pathway"
+    ],
+    ans: 1,
+    bookPage: "Page 77",
+    ref: "Section 4.3.2(a) - External Factors (Carbon Dioxide)",
+    exp: "If the amount of CO₂ in the surrounding air is increased, the rate of cellular respiration becomes slower."
+  },
+  {
+    id: 44,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Breathing Mechanics & Gas Exchange",
+    q: "Which gas exchange structures are located on the woody bark of mature plant stems?",
+    options: ["Stomata", "Guard cells", "Lenticels", "Hydathodes"],
+    ans: 2,
+    bookPage: "Page 159",
+    ref: "Section 7.1 - Gas Exchange in Plants",
+    exp: "In plants, gaseous exchange occurs through stomata on leaves and lenticels developed on the bark of mature stems."
+  },
+  {
+    id: 45,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "What is the net ATP production yield per glucose molecule during anaerobic fermentation yielding lactic acid?",
+    options: ["2 ATP", "4 ATP", "8 ATP", "38 ATP"],
+    ans: 0,
+    bookPage: "Page 76",
+    ref: "Stage 2: Incomplete Reduction of Pyruvic Acid",
+    exp: "In anaerobic lactic acid fermentation, oxidative phosphorylation does not take place; only 2 net ATP molecules produced during glycolysis are obtained."
+  },
+  {
+    id: 46,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Breathing Mechanics & Gas Exchange",
+    q: "What occurs to the volume of the thoracic cavity and internal air pressure during exhalation in humans?",
+    options: [
+      "Volume increases, air pressure decreases below atmospheric pressure",
+      "Volume decreases, air pressure increases above atmospheric pressure",
+      "Volume increases, air pressure increases above atmospheric pressure",
+      "Volume decreases, air pressure decreases below atmospheric pressure"
+    ],
+    ans: 1,
+    bookPage: "Page 164",
+    ref: "Section 7.2.2 - Exhaling Process",
+    exp: "During exhalation, muscles relax, diaphragm expands upward, thoracic cavity volume decreases, increasing intra-thoracic air pressure to force air out."
+  },
+  {
+    id: 47,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Photosynthesis (Factors & Experiments)",
+    q: "Which inorganic ion functions as an essential catalyst for photosynthetic rate maintaining proper enzyme activation in mesophyll cells?",
+    options: ["Sodium", "Potassium", "Iodine", "Chlorine"],
+    ans: 1,
+    bookPage: "Page 69",
+    ref: "Section 4.2.4(b) - Internal Factors (Potassium)",
+    exp: "The rate of photosynthesis becomes slow if there is a shortage of potassium, since potassium plays a role as a catalyst in the process."
+  },
+  {
+    id: 48,
+    chapter: "Chapter 7: Exchange of Gases",
+    topic: "Respiratory Diseases",
+    q: "What is the primary histological diagnostic method used for final confirmation of Lung Cancer malignancy?",
+    options: [
+      "Spirometry lung volume test",
+      "Cytopathology or Histopathology examination",
+      "Sputum iodine staining test",
+      "Tuberculin skin patch test"
+    ],
+    ans: 1,
+    bookPage: "Page 172",
+    ref: "Section 7.3.5 - Lung Cancer (Diagnosis)",
+    exp: "Primary stage lung cancer is evaluated by X-ray, CT scan, MRI, but final confirmation requires cytopathology or histopathology tests."
+  },
+  {
+    id: 49,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Cellular Respiration & ATP Yield",
+    q: "How many molecules of FADH₂ are produced in total during the complete aerobic respiration breakdown of one glucose molecule?",
+    options: ["1 FADH₂", "2 FADH₂", "4 FADH₂", "6 FADH₂"],
+    ans: 1,
+    bookPage: "Page 75-76",
+    ref: "Stage 3: Krebs Cycle & Table 4.06",
+    exp: "In the Krebs cycle, 2 molecules of FADH₂ are produced in total from two molecules of Acetyl Co-A (1 FADH₂ per Acetyl Co-A turn)."
+  },
+  {
+    id: 50,
+    chapter: "Chapter 4: Bioenergetics",
+    topic: "Respiration Factors & Experiments",
+    q: "Why is cellular respiration described as a process taking place around the clock (24 hours) in all living plant and animal cells?",
+    options: [
+      "Photons are continuously absorbed by mitochondria day and night",
+      "Continuous metabolic energy (ATP) is required to maintain life processes constantly",
+      "Stomata remain permanently open in all plant species",
+      "Oxygen is synthesized by roots in darkness"
+    ],
+    ans: 1,
+    bookPage: "Page 73, 159",
+    ref: "Section 4.3 & Section 7.1",
+    exp: "Living cells continuously require kinetic energy (ATP) for growth, repair, locomotion, and maintenance; thus cellular respiration occurs round the clock day and night."
+  }
+];
+
+const letters = ["A", "B", "C", "D"];
+
+let currentIndex = 0;
+let score = 0;
+let userAnswers = []; // { qIndex, selected, correct, timeSec }
+let questionTimerInterval = null;
+let questionStartTime = 0;
+let elapsedCurrentSec = 0;
+
+// Elements
+const startScreen = document.getElementById("start-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const reportScreen = document.getElementById("report-screen");
+
+const startBtn = document.getElementById("start-btn");
+const nextBtn = document.getElementById("next-btn");
+const restartBtn = document.getElementById("restart-btn");
+
+const qCurrentEl = document.getElementById("q-current");
+const qTotalEl = document.getElementById("q-total");
+const liveScoreEl = document.getElementById("live-score");
+const timerPill = document.getElementById("timer-pill");
+const questionTimerEl = document.getElementById("question-timer");
+const progressBar = document.getElementById("progress-bar");
+
+const topicTagEl = document.getElementById("topic-tag");
+const questionTextEl = document.getElementById("question-text");
+const optionsListEl = document.getElementById("options-list");
+
+const feedbackBox = document.getElementById("feedback-box");
+const feedbackStatus = document.getElementById("feedback-status");
+const feedbackPage = document.getElementById("feedback-page");
+const feedbackSource = document.getElementById("feedback-source");
+const feedbackExplanation = document.getElementById("feedback-explanation");
+
+qTotalEl.textContent = questions.length;
+
+function formatTime(totalSeconds) {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function startQuestionTimer() {
+  stopQuestionTimer();
+  elapsedCurrentSec = 0;
+  questionStartTime = Date.now();
+  questionTimerEl.textContent = "00:00";
+  timerPill.classList.remove("stopped");
+  timerPill.classList.add("running");
+
+  questionTimerInterval = setInterval(() => {
+    elapsedCurrentSec = Math.floor((Date.now() - questionStartTime) / 1000);
+    questionTimerEl.textContent = formatTime(elapsedCurrentSec);
+  }, 250);
+}
+
+function stopQuestionTimer() {
+  if (questionTimerInterval) {
+    clearInterval(questionTimerInterval);
+    questionTimerInterval = null;
+  }
+  timerPill.classList.remove("running");
+  timerPill.classList.add("stopped");
+}
+
+function startQuiz() {
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  liveScoreEl.textContent = "0";
+  startScreen.classList.add("hidden");
+  reportScreen.classList.add("hidden");
+  quizScreen.classList.remove("hidden");
+  loadQuestion(currentIndex);
+}
+
+function loadQuestion(index) {
+  const item = questions[index];
+  qCurrentEl.textContent = index + 1;
+  progressBar.style.width = `${(index / questions.length) * 100}%`;
+
+  topicTagEl.textContent = `${item.chapter} • ${item.topic}`;
+  questionTextEl.textContent = `${item.id}. ${item.q}`;
+
+  feedbackBox.classList.add("hidden");
+  feedbackBox.classList.remove("correct", "wrong");
+  nextBtn.classList.add("hidden");
+  nextBtn.textContent = index === questions.length - 1 ? "View Final Report →" : "Next Question →";
+
+  optionsListEl.innerHTML = "";
+  item.options.forEach((optText, optIdx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = `<span class="option-letter">${letters[optIdx]}</span><span>${optText}</span>`;
+    btn.addEventListener("click", () => handleAnswer(optIdx, btn));
+    optionsListEl.appendChild(btn);
+  });
+
+  startQuestionTimer();
+}
+
+function handleAnswer(selectedIdx, clickedBtn) {
+  stopQuestionTimer();
+  const timeSpent = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+  questionTimerEl.textContent = formatTime(timeSpent);
+
+  const item = questions[currentIndex];
+  const isCorrect = selectedIdx === item.ans;
+
+  if (isCorrect) {
+    score++;
+    liveScoreEl.textContent = score;
+  }
+
+  userAnswers.push({
+    qIndex: currentIndex,
+    selected: selectedIdx,
+    correct: isCorrect,
+    timeSec: timeSpent
+  });
+
+  const allBtns = optionsListEl.querySelectorAll(".option-btn");
+  allBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === item.ans) {
+      btn.classList.add("correct");
+    } else if (idx === selectedIdx && !isCorrect) {
+      btn.classList.add("wrong");
+    } else {
+      btn.classList.add("dim");
+    }
+  });
+
+  feedbackBox.classList.remove("hidden");
+  feedbackBox.classList.add(isCorrect ? "correct" : "wrong");
+  feedbackStatus.textContent = isCorrect
+    ? `✓ Correct! (${formatTime(timeSpent)} spent)`
+    : `✗ Incorrect — Correct Answer: ${letters[item.ans]} (${formatTime(timeSpent)} spent)`;
+  feedbackPage.textContent = `Book ${item.bookPage}`;
+  feedbackSource.textContent = `${item.chapter} | ${item.ref}`;
+  feedbackExplanation.textContent = item.exp;
+
+  progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+  nextBtn.classList.remove("hidden");
+}
+
+function showReport() {
+  stopQuestionTimer();
+  quizScreen.classList.add("hidden");
+  reportScreen.classList.remove("hidden");
+
+  const totalQ = questions.length;
+  const wrongCount = totalQ - score;
+  const pct = Math.round((score / totalQ) * 100);
+  const totalTimeSec = userAnswers.reduce((sum, a) => sum + a.timeSec, 0);
+  const avgTimeSec = (totalTimeSec / totalQ).toFixed(1);
+
+  document.getElementById("report-pct").textContent = `${pct}%`;
+  document.getElementById("report-fraction").textContent = `${score} / ${totalQ}`;
+  document.getElementById("report-correct").textContent = score;
+  document.getElementById("report-wrong").textContent = wrongCount;
+  document.getElementById("report-total-time").textContent = formatTime(totalTimeSec);
+  document.getElementById("report-avg-time").textContent = `${avgTimeSec}s`;
+
+  // Topic-wise aggregation
+  const topicMap = {};
+  userAnswers.forEach((ans) => {
+    const q = questions[ans.qIndex];
+    if (!topicMap[q.topic]) {
+      topicMap[q.topic] = { total: 0, correct: 0 };
+    }
+    topicMap[q.topic].total++;
+    if (ans.correct) topicMap[q.topic].correct++;
+  });
+
+  const topicStats = Object.keys(topicMap).map((topic) => {
+    const t = topicMap[topic];
+    const acc = Math.round((t.correct / t.total) * 100);
+    return { topic, total: t.total, correct: t.correct, acc };
+  }).sort((a, b) => a.acc - b.acc);
+
+  const weakTopics = topicStats.filter((t) => t.acc < 70);
+  const weakAreaBox = document.getElementById("weak-area-box");
+  if (weakTopics.length === 0) {
+    weakAreaBox.className = "weak-area-box great";
+    weakAreaBox.innerHTML = "<strong>Excellent work!</strong> You scored 70% or higher across every single topic. No major weak areas detected.";
+  } else {
+    weakAreaBox.className = "weak-area-box";
+    const listHtml = weakTopics
+      .map((t) => `<li><strong>${t.topic}</strong> — ${t.correct}/${t.total} (${t.acc}%)</li>`)
+      .join("");
+    weakAreaBox.innerHTML = `<p style="margin-bottom:8px;"><strong>Focus on these topics (below 70% accuracy):</strong></p><ul style="padding-left:20px;">${listHtml}</ul>`;
+  }
+
+  const tbody = document.getElementById("topic-tbody");
+  tbody.innerHTML = "";
+  topicStats.forEach((t) => {
+    const tr = document.createElement("tr");
+    let statusClass = "status-strong";
+    let statusLabel = "Strong";
+    if (t.acc < 50) {
+      statusClass = "status-weak";
+      statusLabel = "Needs Work";
+    } else if (t.acc < 70) {
+      statusClass = "status-avg";
+      statusLabel = "Review";
+    }
+    tr.innerHTML = `
+      <td><strong>${t.topic}</strong></td>
+      <td>${t.correct} / ${t.total}</td>
+      <td>${t.acc}%</td>
+      <td><span class="status-pill ${statusClass}">${statusLabel}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Missed questions review
+  const missed = userAnswers.filter((a) => !a.correct);
+  const missedSection = document.getElementById("missed-section");
+  const reviewList = document.getElementById("review-list");
+  if (missed.length > 0) {
+    missedSection.classList.remove("hidden");
+    reviewList.innerHTML = "";
+    missed.forEach((m) => {
+      const q = questions[m.qIndex];
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div class="q-head">Q${q.id}. ${q.q}</div>
+        <div class="ans-row">Your answer: <span class="text-red">${letters[m.selected]}) ${q.options[m.selected]}</span></div>
+        <div class="ans-row">Correct answer: <span class="text-green">${letters[q.ans]}) ${q.options[q.ans]}</span> &nbsp;<span class="page-badge">Book ${q.bookPage}</span></div>
+        <div style="font-size:0.88rem;color:#475569;margin-top:6px;">${q.exp}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  } else {
+    missedSection.classList.add("hidden");
+  }
+}
+
+startBtn.addEventListener("click", startQuiz);
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    loadQuestion(currentIndex);
+  } else {
+    showReport();
+  }
+});
+restartBtn.addEventListener("click", startQuiz);
+</script>
+</body>
+</html>
