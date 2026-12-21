@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biology self-test — Chapter 6</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Exact Dark UI Color Palette matching attached screenshots */
+    :root {
+      --bg-main: #0D1117;
+      --card-bg: #1B1F27;
+      --card-border: #2D333F;
+      --option-bg: #252A34;
+      --option-border: #343B48;
+      --text-primary: #F3F4F6;
+      --text-white: #FFFFFF;
+      --text-muted: #9CA3AF;
+      --accent-blue: #93D5FA;
+      --accent-blue-hover: #7DC8F5;
+      --accent-blue-tint: rgba(147, 213, 250, 0.14);
+      --wrong-border: #F87171;
+      --wrong-tint: rgba(248, 113, 113, 0.14);
+      --wrong-text: #FCA5A5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    .start-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin: 12px 0 18px 0;
+      letter-spacing: -0.02em;
+      text-align: left;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+    }
+
+    .start-subtitle {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-white);
+      line-height: 1.45;
+      margin: 0 0 16px 0;
+    }
+
+    .start-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 28px 0;
+    }
+
+    /* Light Blue Pill Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-blue);
+      color: var(--bg-main);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 9999px;
+      padding: 13px 32px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-full-mobile {
+      width: 100%;
+    }
+
+    /* Quiz Top Header Row */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 14px 0;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .quiz-header-left {
+      font-weight: 500;
+    }
+
+    .quiz-header-left strong,
+    .quiz-header-right strong {
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .timer-pill {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 9999px;
+      padding: 5px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-header-right {
+      font-weight: 500;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background-color: var(--option-bg);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent-blue);
+      border-radius: 9999px;
+      width: 5%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Text */
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-white);
+      line-height: 1.45;
+      margin: 0 0 20px 0;
+    }
+
+    /* Stacked Option Buttons */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      background-color: var(--option-bg);
+      border: 1px solid var(--option-border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.42;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-label {
+      font-weight: 700;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      color: var(--text-white);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong-border);
+      background-color: var(--wrong-tint);
+      color: var(--text-white);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background-color: var(--option-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .explanation-verdict {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+
+    .explanation-verdict.is-correct {
+      color: var(--accent-blue);
+    }
+
+    .explanation-verdict.is-wrong {
+      color: var(--wrong-text);
+    }
+
+    .explanation-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin: 0 0 10px 0;
+    }
+
+    .textbook-page {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .next-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Final Report */
+    .report-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin: 0 0 6px 0;
+    }
+
+    .report-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 20px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background-color: var(--option-bg);
+      border: 1px solid var(--option-border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin-top: 2px;
+    }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin: 0 0 12px 0;
+    }
+
+    .weak-box {
+      background-color: var(--option-bg);
+      border: 1px solid var(--accent-blue);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .topic-item {
+      background-color: var(--option-bg);
+      border: 1px solid var(--option-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .topic-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .topic-name {
+      font-weight: 600;
+      color: var(--text-white);
+    }
+
+    .topic-score {
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .topic-bar-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--card-bg);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      background-color: var(--accent-blue);
+      border-radius: 9999px;
+    }
+
+    .topic-bar-fill.weak {
+      background-color: var(--wrong-border);
+    }
+
+    @media (max-width: 420px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+
+    <!-- 1. START SCREEN -->
+    <section id="start-screen" class="fade-in">
+      <h1 class="start-title">Biology self-test</h1>
+      <div class="card">
+        <p class="start-subtitle">Chapter 6 (Transport in Organisms), Class IX-X.</p>
+        <p class="start-desc">
+          20 multiple-choice questions, one at a time. After each answer you see whether you were right, the explanation and the textbook page. A timer runs on every question, starting when it appears and stopping when you answer. A report with your time, accuracy and weak topics follows the last question.
+        </p>
+        <button id="start-btn" class="btn-primary" type="button">Start now</button>
+      </div>
+    </section>
+
+    <!-- 2. QUESTION SCREEN -->
+    <section id="quiz-screen" class="hidden fade-in">
+      <div class="quiz-header">
+        <div class="quiz-header-left">Question <strong id="q-current">1</strong> of <span id="q-total">20</span></div>
+        <div class="timer-pill" id="timer-display">0:00</div>
+        <div class="quiz-header-right">Score <strong id="score-display">0</strong></div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="options-list" id="options-list"></div>
+
+        <div id="explanation-box" class="explanation-box hidden fade-in">
+          <p id="explanation-verdict" class="explanation-verdict"></p>
+          <p id="explanation-text" class="explanation-text"></p>
+          <p id="textbook-page" class="textbook-page"></p>
+        </div>
+
+        <div id="next-wrap" class="next-wrap hidden">
+          <button id="next-btn" class="btn-primary" type="button">Next question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FINAL REPORT SCREEN -->
+    <section id="report-screen" class="hidden fade-in">
+      <div class="card">
+        <h2 class="report-title">Test report</h2>
+        <p class="report-subtitle">Chapter 6 (Transport in Organisms), Class IX-X</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Score</div>
+            <div class="stat-value" id="report-score">0/20</div>
+            <div class="stat-sub" id="report-pct">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Time</div>
+            <div class="stat-value" id="report-total-time">0:00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Avg / Question</div>
+            <div class="stat-value" id="report-avg-time">0s</div>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Weak Areas to Revise</h3>
+        <div class="weak-box" id="weak-areas-box"></div>
+
+        <h3 class="section-heading">Topic-wise Breakdown</h3>
+        <div class="topic-list" id="topic-list"></div>
+
+        <button id="restart-btn" class="btn-primary btn-full-mobile" type="button">Restart test</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Complete 20 hard MCQs with exact topics, answers, explanations, and textbook page numbers
+    const QUESTIONS = [
+      {
+        topic: "Plant Water Relations",
+        question: "Which statement accurately describes the relationship between diffusion pressure (DP) and diffusion pressure deficit (DPD) at a constant temperature and atmospheric pressure?",
+        options: {
+          A: "DPD is the sum of the solution's DP and the solvent's DP",
+          B: "DPD is the difference between the DP of a solution and that of a solvent",
+          C: "DPD occurs only when a selectively permeable membrane blocks solutes",
+          D: "DPD is always higher in pure solvent than in a concentrated solution"
+        },
+        answer: "B",
+        page: "125",
+        explanation: "Under the same atmospheric pressure, the difference between the diffusion pressure of a solution and that of a solvent is called the diffusion pressure deficit (DPD)."
+      },
+      {
+        topic: "Plant Water Relations",
+        question: "A dry piece of wood swells when immersed in water primarily due to which property of its cell wall?",
+        options: {
+          A: "Endosmosis through cellulose pores",
+          B: "Active absorption of capillary water",
+          C: "Imbibition by hydrophilic colloidal substances",
+          D: "Reverse diffusion across dead membranes"
+        },
+        answer: "C",
+        page: "124",
+        explanation: "Dry or half-dry colloidal substances like cellulose, starch, and gelatin are hydrophilic and absorb liquid via imbibition."
+      },
+      {
+        topic: "Water & Mineral Absorption",
+        question: "Which region of the plant root functions as the primary site for the absorption of mineral salts in ionic form?",
+        options: {
+          A: "Mature root hair zone",
+          B: "Meristematic region of the root tip",
+          C: "Endodermal Casparian strip",
+          D: "Cortical parenchyma layer"
+        },
+        answer: "B",
+        page: "127",
+        explanation: "Although some salts enter through root hairs, the meristematic region of the root tip functions as the main region for absorbing mineral salts as ions."
+      },
+      {
+        topic: "Translocation in Plants",
+        question: "In phloem sieve tubes, how does the direction of transport differ from water movement in xylem?",
+        options: {
+          A: "Phloem transports organic compounds strictly downward toward roots",
+          B: "Xylem conducts water laterally while phloem conducts only upward",
+          C: "Different organic compounds move simultaneously in opposite directions in phloem",
+          D: "Phloem sieve tubes rely entirely on callose plugs to reverse direction"
+        },
+        answer: "C",
+        page: "127",
+        explanation: "In phloem, different organic compounds move simultaneously in opposite directions—downward from lower regions, upward from upper regions, and both ways from the middle region."
+      },
+      {
+        topic: "Translocation in Plants",
+        question: "Why is the translocation of food through phloem sieve tubes inhibited during winter?",
+        options: {
+          A: "Sieve tubes develop nuclei that block the pores",
+          B: "Deposition of callose blocks the sieve plate openings",
+          C: "Companion cells undergo plasmolysis in cold temperatures",
+          D: "Xylem suction force reverses and pushes food backward"
+        },
+        answer: "B",
+        page: "130",
+        explanation: "In winter, the sieve-shaped openings between sieve tubes are blocked due to the deposition of callose, inhibiting food movement until summer degrades it."
+      },
+      {
+        topic: "Transpiration",
+        question: "Approximately what percentage of total transpiration in a plant takes place through the stomata?",
+        options: {
+          A: "50–60%",
+          B: "70–75%",
+          C: "80–85%",
+          D: "90–95%"
+        },
+        answer: "D",
+        page: "130",
+        explanation: "Stomatal transpiration accounts for 90–95% of the total water vapour released by a plant."
+      },
+      {
+        topic: "Transpiration",
+        question: "After secondary growth, water vapour can escape through loosely aggregated cells forming pores on ruptured bark. What are these pores called?",
+        options: {
+          A: "Hydathodes",
+          B: "Lenticels",
+          C: "Guard cells",
+          D: "Stomata"
+        },
+        answer: "B",
+        page: "131",
+        explanation: "Following secondary growth, airy aggregations of loosely fitted cells called lenticels develop on ruptured bark and allow lenticular transpiration."
+      },
+      {
+        topic: "Transpiration",
+        question: "Which external condition causes the rate of transpiration to increase despite the presence of a high amount of water vapour in the air?",
+        options: {
+          A: "When relative humidity is low because the air has high water-holding capacity",
+          B: "When atmospheric pressure rises sharply",
+          C: "When wind stops blowing and moist air stays around leaves",
+          D: "When the plant is placed in complete darkness"
+        },
+        answer: "A",
+        page: "131–132",
+        explanation: "Air can remain dry (low relative humidity) even with high water vapour if its water vapour holding capacity is high (e.g., at high temperature), accelerating transpiration."
+      },
+      {
+        topic: "Transpiration",
+        question: "Which scientist designated transpiration as a \"necessary evil\" due to its simultaneous benefits and risks to plants?",
+        options: {
+          A: "Karl Landsteiner",
+          B: "Curtis",
+          C: "Aristotle",
+          D: "Stephen Hales"
+        },
+        answer: "B",
+        page: "134",
+        explanation: "Because transpiration is essential for water conduction and cooling yet can kill a plant if water loss exceeds absorption, Curtis called it a 'necessary evil'."
+      },
+      {
+        topic: "Blood & Its Components",
+        question: "What percentage of the total blood volume is constituted by the colourless fluid part known as plasma?",
+        options: {
+          A: "45%",
+          B: "50%",
+          C: "55%",
+          D: "65%"
+        },
+        answer: "C",
+        page: "135",
+        explanation: "Plasma constitutes about 55% of the volume of whole blood."
+      },
+      {
+        topic: "Blood & Its Components",
+        question: "Among mammalian blood cells, which type is the only one that contains DNA?",
+        options: {
+          A: "Mature red blood cells (erythrocytes)",
+          B: "White blood cells (leucocytes)",
+          C: "Platelets (thrombocytes)",
+          D: "Plasma fibrinogen fragments"
+        },
+        answer: "B",
+        page: "137",
+        explanation: "Mature RBCs and platelets lack nuclei, so among mammalian blood cells, only white blood cells contain a nucleus and DNA."
+      },
+      {
+        topic: "Blood & Its Components",
+        question: "Which granulocyte white blood cell secretes heparin to prevent blood clot formation inside blood vessels?",
+        options: {
+          A: "Neutrophil",
+          B: "Eosinophil",
+          C: "Basophil",
+          D: "Monocyte"
+        },
+        answer: "C",
+        page: "138",
+        explanation: "Basophils secrete heparin, which inhibits blood clotting inside blood vessels."
+      },
+      {
+        topic: "Blood & Its Components",
+        question: "During blood coagulation, which chemical released by injured platelets directly converts prothrombin into thrombin?",
+        options: {
+          A: "Fibrinogen",
+          B: "Thromboplastin",
+          C: "Histamine",
+          D: "Heparin"
+        },
+        answer: "B",
+        page: "138",
+        explanation: "Injured platelets release thromboplastin, which transforms prothrombin into thrombin; thrombin then converts fibrinogen into insoluble fibrin threads."
+      },
+      {
+        topic: "Blood Groups & Transfusion",
+        question: "A person with blood group AB has which combination of antigens on RBCs and antibodies in plasma?",
+        options: {
+          A: "Antigen A only; antibody b",
+          B: "Neither antigen; antibodies a and b",
+          C: "Antigens A and B; no antibodies",
+          D: "Antigen B only; antibody a"
+        },
+        answer: "C",
+        page: "140",
+        explanation: "Blood group AB possesses both A and B antigens on red blood cells and lacks both a and b antibodies in the plasma."
+      },
+      {
+        topic: "Blood Groups & Transfusion",
+        question: "Why is the traditional concept of \"universal donor\" (O) and \"universal recipient\" (AB) not fully accepted in modern medical science?",
+        options: {
+          A: "Blood group O actually contains hidden A antibodies",
+          B: "Blood groups change periodically after age 40",
+          C: "Other antigens like the Rhesus (Rh) factor and minor blood groups can cause fatal reactions",
+          D: "AB plasma destroys all red blood cells regardless of matching"
+        },
+        answer: "C",
+        page: "142",
+        explanation: "Beyond the ABO system, Rhesus (Rh) factor and minor antigen groups can cause serious complications, so Rh typing and cross-matching are mandatory."
+      },
+      {
+        topic: "Heart & Blood Vessels",
+        question: "Which valve guards the aperture between the left atrium and the left ventricle of the human heart?",
+        options: {
+          A: "Tricuspid valve",
+          B: "Bicuspid valve",
+          C: "Semilunar valve",
+          D: "Sino-atrial valve"
+        },
+        answer: "B",
+        page: "144",
+        explanation: "The left auriculo-ventricular aperture is guarded by the bicuspid valve (two flaps), while the right side has the tricuspid valve (three flaps)."
+      },
+      {
+        topic: "Heart & Blood Vessels",
+        question: "Which blood vessel is an exception because it carries oxygen-poor (deoxygenated) blood away from the heart?",
+        options: {
+          A: "Pulmonary vein",
+          B: "Pulmonary artery",
+          C: "Aorta",
+          D: "Superior vena cava"
+        },
+        answer: "B",
+        page: "145",
+        explanation: "Arteries normally carry oxygenated blood away from the heart, but the pulmonary artery is the exception, carrying deoxygenated blood from the right ventricle to the lungs."
+      },
+      {
+        topic: "Blood Pressure & Cholesterol",
+        question: "According to the textbook, a person's blood pressure is consistently classified as hypertension (high blood pressure) when it exceeds which values?",
+        options: {
+          A: "Systolic > 120 mm Hg or Diastolic > 80 mm Hg",
+          B: "Systolic > 130 mm Hg or Diastolic > 85 mm Hg",
+          C: "Systolic > 140 mm Hg or Diastolic > 90 mm Hg",
+          D: "Systolic > 150 mm Hg or Diastolic > 95 mm Hg"
+        },
+        answer: "C",
+        page: "149",
+        explanation: "Ideal adult blood pressure is below 120/80 mm Hg. Consistently elevated pressure of systolic > 140 mm Hg or diastolic > 90 mm Hg is termed hypertension."
+      },
+      {
+        topic: "Blood Pressure & Cholesterol",
+        question: "Which of the following correctly lists the ideal blood cholesterol ranges in mmol/L according to the textbook?",
+        options: {
+          A: "LDL < 1.8, HDL > 1.5, Triglyceride < 1.7",
+          B: "LDL > 1.8, HDL < 1.5, Triglyceride < 1.7",
+          C: "LDL < 1.5, HDL > 1.8, Triglyceride < 2.0",
+          D: "LDL < 1.7, HDL > 1.5, Triglyceride < 1.8"
+        },
+        answer: "A",
+        page: "151",
+        explanation: "The ideal blood levels are LDL < 1.8 mmol/L, HDL > 1.5 mmol/L, and Triglyceride < 1.7 mmol/L."
+      },
+      {
+        topic: "Circulatory Diseases",
+        question: "Why must diabetic patients undergo regular cardiac checkups even if they experience no chest pain?",
+        options: {
+          A: "Diabetes prevents platelets from clotting during a heart attack",
+          B: "Diabetic patients may suffer a heart attack without feeling any chest pain",
+          C: "High blood glucose destroys the bicuspid valve without symptoms",
+          D: "Diabetic patients cannot develop high cholesterol"
+        },
+        answer: "B",
+        page: "153",
+        explanation: "Diabetic patients may experience a heart attack without any chest pain, so regular checkups are crucial even without obvious symptoms."
+      }
+    ];
+
+    // State
+    let currentIndex = 0;
+    let score = 0;
+    let totalSeconds = 0;
+    let questionSeconds = 0;
+    let timerId = null;
+    let topicStats = {};
+
+    // DOM Elements
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const reportScreen = document.getElementById("report-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const restartBtn = document.getElementById("restart-btn");
+
+    const qCurrentEl = document.getElementById("q-current");
+    const qTotalEl = document.getElementById("q-total");
+    const timerDisplay = document.getElementById("timer-display");
+    const scoreDisplay = document.getElementById("score-display");
+    const progressFill = document.getElementById("progress-fill");
+
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const explanationBox = document.getElementById("explanation-box");
+    const explanationVerdict = document.getElementById("explanation-verdict");
+    const explanationText = document.getElementById("explanation-text");
+    const textbookPage = document.getElementById("textbook-page");
+    const nextWrap = document.getElementById("next-wrap");
+
+    // Format seconds as m:ss (e.g., 0:01)
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      questionSeconds = 0;
+      timerDisplay.textContent = formatTime(questionSeconds);
+      timerId = setInterval(() => {
+        questionSeconds += 1;
+        timerDisplay.textContent = formatTime(questionSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTest() {
+      currentIndex = 0;
+      score = 0;
+      totalSeconds = 0;
+      topicStats = {};
+
+      startScreen.classList.add("hidden");
+      reportScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      qTotalEl.textContent = String(QUESTIONS.length);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+
+      qCurrentEl.textContent = String(currentIndex + 1);
+      scoreDisplay.textContent = String(score);
+      progressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      questionText.textContent = q.question;
+      optionsList.innerHTML = "";
+
+      ["A", "B", "C", "D"].forEach((key) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.key = key;
+        btn.innerHTML = `<span class="option-label">${key}.</span><span>${q.options[key]}</span>`;
+        btn.addEventListener("click", () => selectOption(key));
+        optionsList.appendChild(btn);
+      });
+
+      explanationBox.classList.add("hidden");
+      nextWrap.classList.add("hidden");
+      nextBtn.textContent = currentIndex === total - 1 ? "See report" : "Next question";
+
+      startTimer();
+    }
+
+    function selectOption(selectedKey) {
+      stopTimer();
+      totalSeconds += questionSeconds;
+
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = selectedKey === q.answer;
+
+      if (!topicStats[q.topic]) {
+        topicStats[q.topic] = { correct: 0, total: 0 };
+      }
+      topicStats[q.topic].total += 1;
+
+      if (isCorrect) {
+        score += 1;
+        topicStats[q.topic].correct += 1;
+      }
+      scoreDisplay.textContent = String(score);
+
+      const allBtns = optionsList.querySelectorAll(".option-btn");
+      allBtns.forEach((btn) => {
+        btn.disabled = true;
+        const key = btn.dataset.key;
+        if (key === q.answer) {
+          btn.classList.add("correct");
+        } else if (key === selectedKey && !isCorrect) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      explanationVerdict.textContent = isCorrect ? "Correct" : "Incorrect";
+      explanationVerdict.className = `explanation-verdict ${isCorrect ? "is-correct" : "is-wrong"}`;
+      explanationText.textContent = q.explanation;
+      textbookPage.textContent = `Textbook page: ${q.page}`;
+
+      explanationBox.classList.remove("hidden");
+      nextWrap.classList.remove("hidden");
+    }
+
+    function handleNext() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showReport();
+      }
+    }
+
+    function showReport() {
+      stopTimer();
+      quizScreen.classList.add("hidden");
+      reportScreen.classList.remove("hidden");
+
+      const totalQ = QUESTIONS.length;
+      const pct = Math.round((score / totalQ) * 100);
+      const avgSec = (totalSeconds / totalQ).toFixed(1);
+
+      document.getElementById("report-score").textContent = `${score}/${totalQ}`;
+      document.getElementById("report-pct").textContent = `${pct}%`;
+      document.getElementById("report-total-time").textContent = formatTime(totalSeconds);
+      document.getElementById("report-avg-time").textContent = `${avgSec}s`;
+
+      const topicList = document.getElementById("topic-list");
+      topicList.innerHTML = "";
+
+      const entries = Object.entries(topicStats)
+        .map(([topic, stat]) => ({
+          topic,
+          correct: stat.correct,
+          total: stat.total,
+          pct: Math.round((stat.correct / stat.total) * 100)
+        }))
+        .sort((a, b) => a.pct - b.pct);
+
+      const weakTopics = entries.filter((e) => e.pct < 60);
+      const weakBox = document.getElementById("weak-areas-box");
+      if (weakTopics.length > 0) {
+        weakBox.textContent = `Focus on revising: ${weakTopics.map((w) => `${w.topic} (${w.pct}%)`).join(", ")}.`;
+      } else if (pct < 100) {
+        weakBox.textContent = `Great job! Lowest scoring topic: ${entries[0].topic} (${entries[0].pct}%).`;
+      } else {
+        weakBox.textContent = "Perfect score! You answered every topic correctly.";
+      }
+
+      entries.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "topic-item";
+        div.innerHTML = `
+          <div class="topic-item-top">
+            <span class="topic-name">${item.topic}</span>
+            <span class="topic-score">${item.correct}/${item.total} (${item.pct}%)</span>
+          </div>
+          <div class="topic-bar-track">
+            <div class="topic-bar-fill ${item.pct < 60 ? "weak" : ""}" style="width: ${item.pct}%"></div>
+          </div>
+        `;
+        topicList.appendChild(div);
+      });
+    }
+
+    startBtn.addEventListener("click", startTest);
+    nextBtn.addEventListener("click", handleNext);
+    restartBtn.addEventListener("click", startTest);
+  </script>
+</body>
+</html>
