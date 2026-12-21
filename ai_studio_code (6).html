@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Biology Quiz — Class Nine–Ten (Chapter 13 &amp; 14)</title>
+<style>
+  :root {
+    --bg: #0c1017;
+    --card: #161d29;
+    --surface: #1b2331;
+    --surface-hover: #222c3d;
+    --border: #2a3446;
+    --text: #eef2f7;
+    --muted: #98a4b7;
+    --accent: #8ad3f5;
+    --accent-text: #0b1926;
+    --green-bg: #123323;
+    --green-border: #2ea066;
+    --green-text: #4ade80;
+    --red-bg: #361a20;
+    --red-border: #c95c63;
+    --red-accent: #e87a82;
+    --red-text: #f28b92;
+    --amber-text: #e6b84d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 18px 14px 36px;
+    line-height: 1.45;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Start Screen */
+  .start-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px 24px;
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .start-card h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .start-card p.subtitle {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .start-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 26px;
+    text-align: left;
+  }
+
+  .meta-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .meta-box .val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .meta-box .lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+  }
+
+  .top-bar .q-progress-text {
+    color: var(--muted);
+  }
+
+  .top-bar .q-progress-text strong,
+  .top-bar .score-text strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .top-bar .score-text {
+    color: var(--muted);
+  }
+
+  .timer-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: var(--surface);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Question Card */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px 18px;
+  }
+
+  .question-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    color: var(--text);
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    font-family: inherit;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: #3d4b63;
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-letter {
+    font-weight: 700;
+    min-width: 22px;
+    color: var(--text);
+  }
+
+  .option-btn.correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+
+  .option-btn.wrong {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+
+  /* Feedback Card */
+  .feedback-box {
+    margin-top: 20px;
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    border-left: 4px solid var(--red-accent);
+    background: #28171c;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-box.is-correct {
+    border-left-color: var(--green-border);
+    background: #12291f;
+  }
+
+  .feedback-status {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-box.is-wrong .feedback-status {
+    color: var(--red-text);
+  }
+
+  .feedback-box.is-correct .feedback-status {
+    color: var(--green-text);
+  }
+
+  .feedback-correct-line {
+    font-size: 0.96rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .feedback-explanation {
+    font-size: 0.95rem;
+    color: #dbe2ec;
+    margin-bottom: 14px;
+    line-height: 1.48;
+  }
+
+  .feedback-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .page-pill {
+    display: inline-block;
+    background: #101620;
+    border: 1px solid #4a5568;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.84rem;
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+
+  /* Primary Buttons */
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 14px;
+    padding: 15px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 18px;
+    font-family: inherit;
+    transition: opacity 0.15s ease, transform 0.08s ease;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.99);
+  }
+
+  /* Report Screen */
+  .report-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin: 6px 0 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .stat-card .stat-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-card .stat-label {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 18px;
+  }
+
+  .topic-card h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .topic-item {
+    margin-bottom: 16px;
+  }
+
+  .topic-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 0.95rem;
+  }
+
+  .topic-name {
+    color: var(--text);
+  }
+
+  .topic-status {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-weak { color: var(--red-text); }
+  .status-fair { color: var(--amber-text); }
+  .status-strong { color: var(--green-text); }
+
+  .topic-bar-track {
+    width: 100%;
+    height: 8px;
+    background: #10151f;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .topic-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .fill-weak { background: var(--red-accent); }
+  .fill-fair { background: var(--amber-text); }
+  .fill-strong { background: var(--green-border); }
+
+  .revise-box {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+
+  .revise-box strong {
+    color: var(--text);
+  }
+
+  .revise-list {
+    color: #d3dbe6;
+  }
+
+  .scale-note {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn-retake {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 999px;
+    padding: 13px 26px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s ease, transform 0.08s ease;
+  }
+
+  .btn-retake:hover {
+    opacity: 0.92;
+  }
+
+  .btn-retake:active {
+    transform: scale(0.99);
+  }
+
+  .btn-finish {
+    display: inline-block;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  }
+
+  .btn-finish:hover {
+    background: var(--surface-hover);
+    border-color: #3d4b63;
+  }
+
+  .btn-finish:active {
+    transform: scale(0.99);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="start-card">
+      <div class="badge">Biology • Class Nine–Ten</div>
+      <h1>Chapter 13 &amp; 14 Assessment</h1>
+      <p class="subtitle">Environment of Life &amp; Biotechnology</p>
+
+      <div class="start-meta">
+        <div class="meta-box">
+          <div class="val">50 MCQs</div>
+          <div class="lbl">Shuffled across 4 topics</div>
+        </div>
+        <div class="meta-box">
+          <div class="val">Auto Timer</div>
+          <div class="lbl">Tracks time per question</div>
+        </div>
+        <div class="meta-box">
+          <div class="val">Instant Key</div>
+          <div class="lbl">Detailed textbook refs</div>
+        </div>
+        <div class="meta-box">
+          <div class="val">Topic Report</div>
+          <div class="lbl">Finds your weak areas</div>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn-primary" style="margin-top: 0;">Start now</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <div class="top-bar">
+        <div class="q-progress-text">Question <strong id="q-current">1</strong> of 50</div>
+        <div class="timer-pill" id="timer-display">0:00</div>
+        <div class="score-text">Score <strong id="score-display">0</strong></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-text" id="question-text"></div>
+        <div class="options-list" id="options-list"></div>
+
+        <div id="feedback-box" class="feedback-box hidden">
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="feedback-correct-line" id="feedback-correct-line"></div>
+          <div class="feedback-explanation" id="feedback-explanation"></div>
+          <div class="feedback-meta">
+            <span class="page-pill" id="feedback-page"></span>
+            <span id="feedback-time"></span>
+          </div>
+        </div>
+
+        <button id="next-btn" class="btn-primary hidden">Next question</button>
+      </div>
+    </section>
+
+    <!-- REPORT SCREEN -->
+    <section id="report-screen" class="hidden">
+      <h1 class="report-title">Your report</h1>
+
+      <div class="report-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="rep-correct">0 / 50</div>
+          <div class="stat-label">Correct answers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="rep-percent">0%</div>
+          <div class="stat-label">Correct percentage</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="rep-total-time">0:00</div>
+          <div class="stat-label">Total time spent</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="rep-avg-time">0:00</div>
+          <div class="stat-label">Average time per question</div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <h2>Topic-wise performance</h2>
+        <div id="topics-container"></div>
+
+        <div class="revise-box">
+          <strong>Revise first:</strong> <span id="revise-list" class="revise-list"></span>
+        </div>
+        <div class="scale-note">Weak is below 60%, fair is 60–79%, strong is 80% or more.</div>
+      </div>
+
+      <div class="report-actions">
+        <button id="retake-btn" class="btn-retake">Retake the test</button>
+        <button id="finish-btn" class="btn-finish">Finish</button>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const questions = [
+    {
+      q: 'Who first coined the term "biotechnology" in 1919?',
+      options: ["Karl Ereky", "Gregor Mendel", "George Morel", "Alexander Fleming"],
+      answer: 0,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 303",
+      explanation: 'Hungarian engineer Karl Ereky first coined the word "biotechnology" in 1919.'
+    },
+    {
+      q: "Which of the following is classified as an inorganic component of an ecosystem?",
+      options: ["Urea", "Humus", "Plant tissue", "Calcium"],
+      answer: 3,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 281",
+      explanation: "Calcium is an inorganic component (mineral substance not evolved from a living body), whereas urea, humus, and plant tissues are organic matter."
+    },
+    {
+      q: "What controlled temperature range is maintained in the growth room for inoculated explants?",
+      options: ["20±2°C", "25±2°C", "30±2°C", "37±2°C"],
+      answer: 1,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 304",
+      explanation: "After sterilization, culture containers are kept in a growth room with controlled light and temperature of 25±2°C."
+    },
+    {
+      q: "In a pond ecosystem, which fish functions as a consumer of the first level?",
+      options: ["Shoul", "Boal", "Catla", "Bhetki"],
+      answer: 2,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 284",
+      explanation: "Rui and catla fish directly consume primary producers and are consumers of the first level; shoul, boal, and bhetki are tertiary consumers."
+    },
+    {
+      q: "Which bacterial genes were transferred into the sheep genome to enhance the amount and quality of its fur?",
+      options: ["CysE and CysM", "ToMV and TMV", "Bt and PRSV", "GM and CSF"],
+      answer: 0,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 310",
+      explanation: "Two bacterial genes, CysE and CysM, were transferred into the genomes of sheep to improve the amount and quality of their fur."
+    },
+    {
+      q: "What percentage of solar heat and light energy reaching Earth is stored by green plants?",
+      options: ["1%", "2%", "10%", "90%"],
+      answer: 1,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 288",
+      explanation: "From the total light and heat energy reaching Earth, green plants store only 2% through photosynthesis."
+    },
+    {
+      q: "Which enzyme joins a donor DNA fragment with a cleaved bacterial plasmid?",
+      options: ["Lactase", "Restriction", "Amylase", "DNA ligase"],
+      answer: 3,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 308",
+      explanation: "DNA ligase acts as the adhesive joining both cut DNA fragments to form recombinant DNA, whereas restriction enzyme cuts the DNA."
+    },
+    {
+      q: "Which trophic level is occupied by herbivorous consumers in an ecosystem?",
+      options: ["First", "Second", "Third", "Fourth"],
+      answer: 1,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 289",
+      explanation: "Producers form the first trophic level, while herbivorous consumers (consumers of the first level) represent the second trophic level."
+    },
+    {
+      q: "What type of ecological interaction occurs when a cuckoo lays its egg in a crow's nest?",
+      options: ["Commensalism", "Mutualism", "Exploitation", "Competition"],
+      answer: 2,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 295",
+      explanation: "Exploitation is a negative interaction where one organism exploits another directly; a cuckoo lays its egg in a crow's nest so the crow hatches it."
+    },
+    {
+      q: "Which substance is added to a plant tissue culture medium to turn it into a semisolid state?",
+      options: ["Agar", "Sucrose", "Phytohormone", "Vitamin"],
+      answer: 0,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 304",
+      explanation: "Agar is added as a condensing substance to bring the nutrient culture medium into a semisolid state."
+    },
+    {
+      q: "If phytoplankton contains 100 units of energy, how much energy reaches the fourth trophic level carnivore?",
+      options: ["10 units", "1 unit", "0.1 unit", "0.01 unit"],
+      answer: 2,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 290",
+      explanation: "With 90% energy lost at every step, 1st trophic level = 100, 2nd = 10, 3rd = 1, and 4th trophic level carnivore = 0.1 unit."
+    },
+    {
+      q: "Which plant's tissue culture suspension is used commercially to produce the perfume atar?",
+      options: ["Cymbidium", "Jasminum", "Gladiolus", "Chrysanthemum"],
+      answer: 1,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 306",
+      explanation: "Commercially, the perfume atar is produced from the tissue culture suspension of Jasminum in many countries."
+    },
+    {
+      q: "Which Article of the Constitution of Bangladesh addresses the preservation of biodiversity?",
+      options: ["Article 15(A)", "Article 28(A)", "Article 21(A)", "Article 18(A)"],
+      answer: 3,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 298",
+      explanation: "Article 18(A) of the Constitution of Bangladesh, along with the Biodiversity Act 2017 and Environment Protection Act 1995, must be followed to preserve biodiversity."
+    },
+    {
+      q: "Approximately how many years ago did humans acquire the knowledge of fermentation and brewing?",
+      options: ["8000 years", "6000 years", "4000 years", "2000 years"],
+      answer: 0,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 303",
+      explanation: "Humans acquired the knowledge of fermentation and brewing about 8000 years ago."
+    },
+    {
+      q: "What benefit does a female Aedes mosquito gain from sucking human blood?",
+      options: ["Lipid nutrients", "Sugar energy", "Egg development", "Protein storage"],
+      answer: 2,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 285",
+      explanation: "Blood sucked by a female Aedes mosquito does not provide nutrients to the mosquito itself, but helps develop its eggs inside its body."
+    },
+    {
+      q: "Which microorganism is genetically modified to produce the Hepatitis B-virus vaccine Interferone?",
+      options: ["E. coli", "Pseudomonas", "Yeast", "Bacillus"],
+      answer: 2,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 310",
+      explanation: "Hepatitis B-virus vaccine Interferone is produced from yeast through genetic modification."
+    },
+    {
+      q: "Which scientist categorized organismal interrelations into positive and negative interactions?",
+      options: ["Darwin", "Odum", "Fleming", "Mendel"],
+      answer: 1,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 293",
+      explanation: "Environmental scientist Odum classified interdependent symbiotic relationships into positive interaction and negative interaction."
+    },
+    {
+      q: "Which transgenic crops carrying Bacillus thuringiensis genes are currently cultivated in Bangladesh?",
+      options: ["Cotton and brinjal", "Potato and tomato", "Rice and corn", "Mustard and jute"],
+      answer: 0,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 309",
+      explanation: "Bt cotton and Bt brinjal are currently being cultivated in Bangladesh (Bt rice was produced in China)."
+    },
+    {
+      q: "How many total species of animals have been described and named on Earth?",
+      options: ["4 lacs", "13 lacs", "17 lacs", "700 crores"],
+      answer: 1,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 290",
+      explanation: "Until now, it has been possible to know the description and nomenclature of 13 lacs of animals and 4 lacs of plants."
+    },
+    {
+      q: "What is the undifferentiated mass of cells produced by repeated division of an explant on culture medium?",
+      options: ["Meristem", "Microtuber", "Nodule", "Callus"],
+      answer: 3,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 304",
+      explanation: "The tissue placed on the medium turns through repeated cell division into a plantlet or callus (a cluster of cells without differentiation)."
+    },
+    {
+      q: "Which organism acts simultaneously as both a herbivore and an omnivore in an ecosystem?",
+      options: ["Crow", "Peacock", "Fox", "Man"],
+      answer: 3,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 282",
+      explanation: "Man plays a double role as a consumer in two different levels of the food chain, being at a time herbivorous and omnivorous."
+    },
+    {
+      q: "Oil from which plant serves as an alternative to sperm whale oil for running heavy airplane and rocket engines?",
+      options: ["Oil palm", "Canola", "Jojoba", "Sarpagandha"],
+      answer: 2,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 306",
+      explanation: "Jojoba oil serves as an alternative to endangered sperm whale oil required for operating heavy engines such as airplanes and rockets."
+    },
+    {
+      q: "What is the specialized absorbing organ used by dodder to extract nutrients from its host plant?",
+      options: ["Hosteria", "Nodule", "Explant", "Mycelium"],
+      answer: 0,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 295",
+      explanation: "Dodder collects food from its host plant using specialized absorbing organs called hosteria."
+    },
+    {
+      q: "In 1952, who obtained virus-free Dalia and potato plants by culturing their meristems?",
+      options: ["Morel", "Martin", "Watson", "Ereky"],
+      answer: 1,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 305",
+      explanation: "In 1952, the scientist Martin obtained disease-free Dalia and potato plants by culturing their meristems."
+    },
+    {
+      q: "In how many days could the former oyster population of Chesapeake Bay purify the entire coastal locality's water?",
+      options: ["One day", "Thirty days", "Three days", "One year"],
+      answer: 2,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 292",
+      explanation: "Innumerable oysters in the coast of Chesapeake could purify the water of the whole locality in only three days before 99% became extinct."
+    },
+    {
+      q: "Which gene is currently under research for transfer to increase protein levels in cow-milk?",
+      options: ["Protein A", "Protein B", "CysE", "Protein C"],
+      answer: 3,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 310",
+      explanation: "Transfer of the protein C gene has been performed at the research level to increase protein content in cow-milk."
+    },
+    {
+      q: "In a saprophytic food chain starting from a dead body, which organism feeds directly on fungi?",
+      options: ["Earthworm", "Bacteria", "Amoeba", "Insect"],
+      answer: 0,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 285",
+      explanation: "The saprophytic food chain runs: Dead body → fungi → earthworm."
+    },
+    {
+      q: "At what autoclave temperature and pressure are glass containers with tissue culture medium sterilized for 20 minutes?",
+      options: ["115°C, 15 lb/sq.in", "121°C, 15 lb/sq.in", "125°C, 15 lb/sq.in", "121°C, 20 lb/sq.in"],
+      answer: 1,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 304",
+      explanation: "In an autoclave machine, the medium is sterilized at 121°C under 15 lb/sq. inch pressure for 20 minutes."
+    },
+    {
+      q: "Which trophic level does a toad occupy in a pond ecosystem?",
+      options: ["Second", "First", "Fourth", "Third"],
+      answer: 3,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 284 & 289",
+      explanation: "A toad is a consumer of the second level (p. 284), and secondary consumers occupy the third trophic level (p. 289)."
+    },
+    {
+      q: "In 1964, how many plantlets did George Morel produce in a year from a single meristem of Cymbidium?",
+      options: ["40 thousand", "50 million", "4 thousand", "44 crores"],
+      answer: 0,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 305",
+      explanation: "French scientist George Morel (1964) proved it is possible to obtain 40 thousand plantlets in a year from a meristem of the orchid Cymbidium."
+    },
+    {
+      q: "Which ecological interaction directly led to Alexander Fleming's discovery of Penicillium?",
+      options: ["Antibiosis", "Exploitation", "Competition", "Commensalism"],
+      answer: 0,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 296",
+      explanation: "Alexander Fleming discovered Penicillium due to antibiosis when keeping bacteria together with Penicillium in the same culture plate."
+    },
+    {
+      q: "What is the process of introducing a recombinant DNA-plasmid into a receiver bacterium called?",
+      options: ["Inoculation", "Hybridization", "Transformation", "Transcription"],
+      answer: 2,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 307–308",
+      explanation: "Insertion of the recombinant DNA-plasmid into receiver bacteria occurs through transformation, forming a transgenic organism."
+    },
+    {
+      q: "In an aquatic food web where algae feeds zooplankton and small fish, both small and big fish eat zooplankton, big fish eats small fish, and a hawk eats both fish, how many food chains exist?",
+      options: ["3", "5", "4", "6"],
+      answer: 1,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 286",
+      explanation: "Five distinct food chains exist in this aquatic food web (ending at hawk through different combinations of zooplankton, small fish, and big fish)."
+    },
+    {
+      q: "Which vitamin precursor gene was transferred into rice to eliminate separate dietary supplementation?",
+      options: ["Ascorbic acid", "Calciferol", "Tocopherol", "Beta-carotene"],
+      answer: 3,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 310",
+      explanation: "The vitamin A (beta-carotene) gene was transferred into rice so people eating it do not need to take vitamin A separately."
+    },
+    {
+      q: "How many rats would exist after one year if a pair reproduced freely inside a human house?",
+      options: ["880", "440", "800", "1095"],
+      answer: 0,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 293",
+      explanation: "If a pair of rats living in a house could reproduce freely without trouble, their number would reach 880 at the end of a year."
+    },
+    {
+      q: "Which engineered bacterial genus is capable of disintegrating oil and hydrocarbons in polluted environments?",
+      options: ["Pseudomonas", "Bacillus", "Rhizobium", "Escherichia"],
+      answer: 0,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 311",
+      explanation: "A genetically engineered variety of Pseudomonas bacteria is able to disintegrate oil and hydrocarbons in any environment."
+    },
+    {
+      q: "In a lichen symbiosis, what does the fungal partner collect and provide for both organisms?",
+      options: ["Carbohydrates", "Carbon dioxide", "Fixed nitrogen", "Water vapour"],
+      answer: 3,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 294",
+      explanation: "In lichen, the fungus collects water vapour from the air and mineral salts for both partners, while the algae produces carbohydrates."
+    },
+    {
+      q: "Crops transformed with Bacillus thuringiensis genes are resistant to insects belonging to which two orders?",
+      options: ["Diptera, Hemiptera", "Orthoptera, Isoptera", "Lepidoptera, Coleoptera", "Hymenoptera, Odonata"],
+      answer: 2,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 309",
+      explanation: "Bt crops are resistant to harmful insects under the orders Lepidoptera (moths) and Coleoptera (beetles)."
+    },
+    {
+      q: "How many trees should be planted immediately after cutting down a single tree?",
+      options: ["Three trees", "One tree", "Two trees", "Four trees"],
+      answer: 2,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 297",
+      explanation: "According to environmental conservation guidelines, for cutting a tree, two trees should immediately be planted."
+    },
+    {
+      q: "Which country successfully adapted the desert jojoba plant to its local climate through tissue culture?",
+      options: ["Bangladesh", "Malaysia", "Thailand", "India"],
+      answer: 3,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 306",
+      explanation: "Through tissue culture, jojoba reproduction became possible and it was modified to adapt to the climate of India."
+    },
+    {
+      q: "What is the maximum number of stages to which a food chain is usually limited by energy loss?",
+      options: ["2 or 3", "6 or 7", "3 or 4", "4 or 5"],
+      answer: 3,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 290",
+      explanation: "About 90% energy is reduced at every stage, which limits the size of a food chain to 4 or 5 stages."
+    },
+    {
+      q: "By roughly what percentage does the Salmon growth hormone gene increase the size of catfish and common carp?",
+      options: ["20 percent", "40 percent", "60 percent", "80 percent"],
+      answer: 2,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 310",
+      explanation: "Transferring the Salmon growth hormone gene into catfish, common carp, loitta fish, and nilotica increases their size by nearly 60 percent."
+    },
+    {
+      q: "In which year was the Bangladesh Biodiversity Act enacted to preserve biodiversity?",
+      options: ["1995", "2017", "2010", "2015"],
+      answer: 1,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 298",
+      explanation: "The Biodiversity Act 2017 (along with Environment Protection Act 1995) must be strictly followed to preserve biodiversity."
+    },
+    {
+      q: "Which property of plant parts makes it possible to regenerate an entire identical plant from a detached tissue?",
+      options: ["Totipotent stem", "Endosperm storage", "Meristem dormancy", "Callus formation"],
+      answer: 0,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 303",
+      explanation: "Due to the presence of totipotent stems in different parts of a plant, it is possible to grow the exact same type of plant from any part."
+    },
+    {
+      q: "How much food in worms and insects does a mature toad eat in a single day?",
+      options: ["Half its weight", "Equal its weight", "Double its weight", "Triple its weight"],
+      answer: 1,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 292",
+      explanation: "A mature toad in a day can eat an amount of worms and insects equal to its own body weight."
+    },
+    {
+      q: "Research is currently underway to genetically engineer potatoes resistant to which disease?",
+      options: ["Ring spot", "Tobacco mosaic", "Late blight", "Stem rust"],
+      answer: 2,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 309",
+      explanation: "Research is being carried out to develop a late blight-resistant variety of potato by transferring a late blight fungus-resistant gene."
+    },
+    {
+      q: "Which predator directly preys upon a small snake in a field food chain?",
+      options: ["Peacock", "Toad", "Grasshopper", "Gui snake"],
+      answer: 3,
+      topic: "Ecosystem, Food Chains & Energy Flow",
+      page: "Textbook page 285",
+      explanation: "The field food chain runs: Grass → grasshopper → toad → snake → gui snake."
+    },
+    {
+      q: "Which feature distinguishes a bacterial plasmid from the main bacterial chromosome?",
+      options: ["Lacks genes", "Self-dividing DNA", "Cannot replicate", "Single-stranded RNA"],
+      answer: 1,
+      topic: "Genetic Engineering & Applications",
+      page: "Textbook page 307",
+      explanation: "A plasmid is an individual DNA besides the chromosome in a bacterial cell that is capable of self-division."
+    },
+    {
+      q: "Which pair of organisms demonstrates commensalism rather than mutualism?",
+      options: ["Algae and fungus", "Epiphyte and tree", "Bee and flower", "Rhizobium and legume"],
+      answer: 1,
+      topic: "Biodiversity, Interactions & Conservation",
+      page: "Textbook page 295",
+      explanation: "Epiphytic plants gain shelter on a tree without harming or benefiting it (commensalism), whereas the other three pairs show mutualism."
+    },
+    {
+      q: "What small potato propagule produced via tissue culture yields regular-sized potatoes when sown?",
+      options: ["Callus", "Explant", "Microtuber", "Bud"],
+      answer: 2,
+      topic: "Biotechnology & Tissue Culture",
+      page: "Textbook page 306",
+      explanation: "Disease-free seed microtubers (smaller in size than regular tubers) of potato are produced through tissue culture and sown to yield regular potatoes."
+    }
+  ];
+
+  const letters = ["A", "B", "C", "D"];
+
+  let currentIdx = 0;
+  let score = 0;
+  let timerInterval = null;
+  let questionStartMs = 0;
+  let currentElapsedSec = 0;
+  let questionTimes = [];
+  let topicStats = {};
+  let answered = false;
+
+  const startScreen = document.getElementById("start-screen");
+  const quizScreen = document.getElementById("quiz-screen");
+  const reportScreen = document.getElementById("report-screen");
+
+  const startBtn = document.getElementById("start-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const retakeBtn = document.getElementById("retake-btn");
+  const finishBtn = document.getElementById("finish-btn");
+
+  const qCurrentEl = document.getElementById("q-current");
+  const timerDisplayEl = document.getElementById("timer-display");
+  const scoreDisplayEl = document.getElementById("score-display");
+  const progressFillEl = document.getElementById("progress-fill");
+  const questionTextEl = document.getElementById("question-text");
+  const optionsListEl = document.getElementById("options-list");
+
+  const feedbackBoxEl = document.getElementById("feedback-box");
+  const feedbackStatusEl = document.getElementById("feedback-status");
+  const feedbackCorrectLineEl = document.getElementById("feedback-correct-line");
+  const feedbackExplanationEl = document.getElementById("feedback-explanation");
+  const feedbackPageEl = document.getElementById("feedback-page");
+  const feedbackTimeEl = document.getElementById("feedback-time");
+
+  function formatTime(totalSeconds) {
+    const secs = Math.max(0, Math.round(totalSeconds));
+    const mins = Math.floor(secs / 60);
+    const rem = secs % 60;
+    return `${mins}:${rem.toString().padStart(2, "0")}`;
+  }
+
+  function resetQuizState() {
+    stopQuestionTimer();
+    questionStartMs = 0;
+    currentElapsedSec = 0;
+    currentIdx = 0;
+    score = 0;
+    questionTimes = [];
+    topicStats = {};
+    answered = false;
+    questions.forEach(item => {
+      if (!topicStats[item.topic]) {
+        topicStats[item.topic] = { correct: 0, total: 0 };
+      }
+      topicStats[item.topic].total += 1;
+    });
+    scoreDisplayEl.textContent = "0";
+    timerDisplayEl.textContent = "0:00";
+    progressFillEl.style.width = "0%";
+  }
+
+  function startQuestionTimer() {
+    stopQuestionTimer();
+    currentElapsedSec = 0;
+    questionStartMs = Date.now();
+    timerDisplayEl.textContent = "0:00";
+
+    timerInterval = setInterval(() => {
+      currentElapsedSec = Math.floor((Date.now() - questionStartMs) / 1000);
+      timerDisplayEl.textContent = formatTime(currentElapsedSec);
+    }, 200);
+  }
+
+  function stopQuestionTimer() {
+    if (timerInterval !== null) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    if (questionStartMs > 0) {
+      const exactElapsed = Math.max(1, Math.floor((Date.now() - questionStartMs) / 1000));
+      currentElapsedSec = currentElapsedSec === 0 ? exactElapsed : currentElapsedSec;
+      timerDisplayEl.textContent = formatTime(currentElapsedSec);
+    }
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const item = questions[currentIdx];
+
+    qCurrentEl.textContent = currentIdx + 1;
+    scoreDisplayEl.textContent = score;
+    progressFillEl.style.width = `${(currentIdx / questions.length) * 100}%`;
+
+    questionTextEl.textContent = item.q;
+    optionsListEl.innerHTML = "";
+
+    feedbackBoxEl.classList.add("hidden");
+    feedbackBoxEl.classList.remove("is-correct", "is-wrong");
+    nextBtn.classList.add("hidden");
+
+    item.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.type = "button";
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}.</span><span>${optText}</span>`;
+      btn.addEventListener("click", () => handleAnswer(idx));
+      optionsListEl.appendChild(btn);
+    });
+
+    startQuestionTimer();
+  }
+
+  function handleAnswer(selectedIdx) {
+    if (answered) return;
+    answered = true;
+    stopQuestionTimer();
+
+    const timeSpent = Math.max(1, currentElapsedSec);
+    timerDisplayEl.textContent = formatTime(timeSpent);
+    questionTimes.push(timeSpent);
+
+    const item = questions[currentIdx];
+    const isCorrect = selectedIdx === item.answer;
+
+    if (isCorrect) {
+      score += 1;
+      topicStats[item.topic].correct += 1;
+    }
+
+    scoreDisplayEl.textContent = score;
+    progressFillEl.style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+
+    const allBtns = optionsListEl.querySelectorAll(".option-btn");
+    allBtns.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === item.answer) {
+        btn.classList.add("correct");
+      } else if (idx === selectedIdx && !isCorrect) {
+        btn.classList.add("wrong");
+      }
+    });
+
+    feedbackBoxEl.classList.remove("hidden");
+    feedbackBoxEl.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+    feedbackStatusEl.textContent = isCorrect ? "✓ Correct" : "✗ Incorrect";
+    feedbackCorrectLineEl.innerHTML = `Correct answer: <strong>${letters[item.answer]}. ${item.options[item.answer]}</strong>`;
+    feedbackExplanationEl.textContent = item.explanation;
+    feedbackPageEl.textContent = item.page;
+    feedbackTimeEl.textContent = `Time on this question: ${formatTime(timeSpent)}`;
+
+    nextBtn.textContent = currentIdx === questions.length - 1 ? "View report" : "Next question";
+    nextBtn.classList.remove("hidden");
+  }
+
+  function showReport() {
+    quizScreen.classList.add("hidden");
+    reportScreen.classList.remove("hidden");
+
+    const totalTime = questionTimes.reduce((sum, t) => sum + t, 0);
+    const avgTime = totalTime / questions.length;
+    const pct = Math.round((score / questions.length) * 100);
+
+    document.getElementById("rep-correct").textContent = `${score} / ${questions.length}`;
+    document.getElementById("rep-percent").textContent = `${pct}%`;
+    document.getElementById("rep-total-time").textContent = formatTime(totalTime);
+    document.getElementById("rep-avg-time").textContent = formatTime(avgTime);
+
+    const topicsContainer = document.getElementById("topics-container");
+    topicsContainer.innerHTML = "";
+
+    const sortedTopics = Object.entries(topicStats)
+      .map(([name, data]) => ({
+        name,
+        correct: data.correct,
+        total: data.total,
+        percent: Math.round((data.correct / data.total) * 100)
+      }))
+      .sort((a, b) => a.percent - b.percent);
+
+    const reviseTopics = [];
+
+    sortedTopics.forEach(topic => {
+      let tierClass = "strong";
+      let tierLabel = "Strong";
+      if (topic.percent < 60) {
+        tierClass = "weak";
+        tierLabel = "Weak";
+        reviseTopics.push(topic.name);
+      } else if (topic.percent < 80) {
+        tierClass = "fair";
+        tierLabel = "Fair";
+        reviseTopics.push(topic.name);
+      }
+
+      const rowEl = document.createElement("div");
+      rowEl.className = "topic-item";
+      rowEl.innerHTML = `
+        <div class="topic-row">
+          <span class="topic-name">${topic.name} (${topic.correct}/${topic.total})</span>
+          <span class="topic-status status-${tierClass}">${topic.percent}% ${tierLabel}</span>
+        </div>
+        <div class="topic-bar-track">
+          <div class="topic-bar-fill fill-${tierClass}" style="width: ${topic.percent}%;"></div>
+        </div>
+      `;
+      topicsContainer.appendChild(rowEl);
+    });
+
+    const reviseListEl = document.getElementById("revise-list");
+    reviseListEl.textContent = reviseTopics.length > 0
+      ? reviseTopics.join(", ") + "."
+      : "All topics are strong (80% or more). Great work!";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  startBtn.addEventListener("click", () => {
+    resetQuizState();
+    startScreen.classList.add("hidden");
+    reportScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    renderQuestion();
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentIdx < questions.length - 1) {
+      currentIdx += 1;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      showReport();
+    }
+  });
+
+  retakeBtn.addEventListener("click", () => {
+    resetQuizState();
+    reportScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  finishBtn.addEventListener("click", () => {
+    resetQuizState();
+    reportScreen.classList.add("hidden");
+    quizScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
