@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathology &amp; Immunology self-test</title>
+<style>
+  :root {
+    --bg: #0B0F14;
+    --surface: #1A1F2B;
+    --elevated: #242A38;
+    --border: #2F3747;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --accent: #8BD5FF;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px 40px 16px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Start Screen */
+  .start-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-top: 24px;
+    margin-bottom: 18px;
+  }
+
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px;
+  }
+
+  .start-lead {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .start-desc {
+    font-size: 0.98rem;
+    color: var(--muted);
+    margin-bottom: 26px;
+    line-height: 1.55;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+    text-align: center;
+    min-height: 48px;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--elevated);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+    min-height: 46px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+  }
+
+  .start-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  /* Quiz Screen Top Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 12px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .top-bar strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .timer-pill {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    min-width: 68px;
+    text-align: center;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .timer-pill.running {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 5px;
+    background-color: var(--surface);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--accent);
+    border-radius: 9999px;
+    transition: width 0.3s ease;
+  }
+
+  /* Question Card */
+  .topic-badge {
+    display: inline-block;
+    background-color: var(--elevated);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .question-text {
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.48;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    background-color: var(--elevated);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    color: var(--text);
+    font-size: 0.98rem;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    font-family: inherit;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-letter {
+    font-weight: 700;
+    color: var(--text);
+    flex-shrink: 0;
+    min-width: 22px;
+  }
+
+  .option-btn.selected-correct {
+    border-color: var(--accent);
+    background-color: var(--surface);
+  }
+
+  .option-btn.selected-correct .option-letter {
+    color: var(--accent);
+  }
+
+  .option-btn.selected-wrong {
+    border-color: var(--muted);
+    background-color: var(--bg);
+    opacity: 0.85;
+  }
+
+  .option-btn.reveal-correct {
+    border-color: var(--accent);
+    background-color: var(--surface);
+  }
+
+  .option-btn.reveal-correct .option-letter {
+    color: var(--accent);
+  }
+
+  .option-btn.dimmed {
+    opacity: 0.5;
+  }
+
+  /* Feedback Panel */
+  .feedback-panel {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .feedback-panel.visible {
+    display: flex;
+  }
+
+  .feedback-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 9999px;
+  }
+
+  .verdict-badge.correct {
+    background-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .verdict-badge.incorrect {
+    background-color: var(--elevated);
+    color: var(--text);
+    border: 1px solid var(--muted);
+  }
+
+  .time-spent-label {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .explanation-box {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.94rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .book-page-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 9999px;
+  }
+
+  .next-btn-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+  }
+
+  /* Report Screen */
+  .report-heading {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: 520px) {
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .stat-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .topic-row {
+    background-color: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .topic-row.weak {
+    border-color: var(--muted);
+  }
+
+  .topic-row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+
+  .topic-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .topic-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+  }
+
+  .weak-badge {
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+  }
+
+  .strong-badge {
+    background-color: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+  }
+
+  .topic-bar-track {
+    width: 100%;
+    height: 6px;
+    background-color: var(--bg);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .topic-bar-fill {
+    height: 100%;
+    background-color: var(--accent);
+    border-radius: 9999px;
+  }
+
+  .topic-bar-fill.weak-fill {
+    background-color: var(--muted);
+  }
+
+  .report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .missed-section {
+    margin-top: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .missed-section.visible {
+    display: flex;
+  }
+
+  .missed-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .missed-q {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 8px 0 10px 0;
+  }
+
+  .missed-answers {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .missed-answers strong {
+    color: var(--text);
+  }
+
+  .missed-answers .correct-text {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- START SCREEN -->
+  <section id="start-screen" class="screen active">
+    <h1 class="start-heading">Pathology &amp; Immunology self-test</h1>
+    <div class="card">
+      <p class="start-lead">20 challenging multiple-choice questions, one at a time.</p>
+      <p class="start-desc">
+        After each answer you see whether you were right, the detailed explanation, and the textbook page number.
+        A timer runs on every question, starting when it appears and stopping when you answer.
+        A full report with your time, accuracy, and weak topics follows the last question.
+      </p>
+      <button id="start-btn" class="btn-primary" type="button">Start now</button>
+      <p class="start-note">Test yourself directly in the browser &bull; Works completely offline.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quiz-screen" class="screen">
+    <div class="top-bar">
+      <div>Question <strong id="q-current">1</strong> of <span id="q-total">20</span></div>
+      <div id="question-timer" class="timer-pill running">0:00</div>
+      <div>Score <strong id="q-score">0</strong></div>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <div class="card">
+      <span id="topic-badge" class="topic-badge">Topic</span>
+      <h2 id="question-text" class="question-text"></h2>
+      <div id="options-list" class="options-list"></div>
+
+      <div id="feedback-panel" class="feedback-panel">
+        <div class="feedback-header">
+          <span id="verdict-badge" class="verdict-badge"></span>
+          <span id="time-spent-label" class="time-spent-label"></span>
+        </div>
+        <div class="explanation-box">
+          <div id="explanation-text"></div>
+          <span id="book-page-tag" class="book-page-tag"></span>
+        </div>
+        <div class="next-btn-wrap">
+          <button id="next-btn" class="btn-primary" type="button">Next Question</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT SCREEN -->
+  <section id="report-screen" class="screen">
+    <h1 class="report-heading">Examination Report</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div id="stat-score" class="stat-value">0 / 20</div>
+        <div class="stat-label">Score</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-percent" class="stat-value">0%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-total-time" class="stat-value">0:00</div>
+        <div class="stat-label">Total Time</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-avg-time" class="stat-value">0.0s</div>
+        <div class="stat-label">Avg / Question</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Topic-wise Performance &amp; Weak Areas</h2>
+      <div id="topic-list" class="topic-list"></div>
+    </div>
+
+    <div class="report-actions">
+      <button id="retake-btn" class="btn-primary" type="button">Retake Quiz</button>
+      <button id="toggle-missed-btn" class="btn-secondary" type="button">Review Missed Questions</button>
+    </div>
+
+    <div id="missed-section" class="missed-section"></div>
+  </section>
+
+</div>
+
+<script>
+  const QUESTIONS = [
+    {
+      topic: "Cellular Adaptation & Neoplasia",
+      q: "Which of the following conditions represents a reversible cellular adaptation that carries NO increased risk of progressing to dysplasia or malignancy?",
+      options: [
+        "Barrett's esophagus",
+        "Endometrial hyperplasia",
+        "Apocrine metaplasia of the breast",
+        "Keratomalacia due to vitamin A deficiency"
+      ],
+      answer: 2,
+      bookPage: 23,
+      explanation: "Apocrine metaplasia of the breast is a classic exception to the rule that metaplasia predisposes to dysplasia/malignancy. (Note: Benign prostatic hyperplasia is the corresponding exception for hyperplasia, whereas endometrial hyperplasia and Barrett's esophagus can progress to dysplasia/adenocarcinoma.)"
+    },
+    {
+      topic: "Free Radical Injury & Immunodeficiency",
+      q: "A patient presents with recurrent infections caused by catalase-positive organisms (e.g., S. aureus, Aspergillus). On testing, nitroblue tetrazolium (NBT) dye remains yellow/colorless. Which specific enzymatic defect is most consistent with this presentation?",
+      options: [
+        "Myeloperoxidase deficiency",
+        "Superoxide dismutase deficiency",
+        "NADPH oxidase deficiency",
+        "Catalase deficiency"
+      ],
+      answer: 2,
+      bookPage: 24,
+      explanation: "X-linked Chronic Granulomatous Disease (CGD) results from a deficiency in NADPH oxidase, impairing the respiratory burst and superoxide anion (O2•−) production. Consequently, NBT dye fails to turn blue (remains yellow/colorless). Patients rely on foreign H2O2, making them vulnerable to catalase-positive organisms ('SPACE')."
+    },
+    {
+      topic: "Hypoxia & Cellular Injury",
+      q: "Which of the following laboratory profiles accurately reflects carbon monoxide (CO) poisoning?",
+      options: [
+        "PaO2 normal, SaO2 normal, decreased Hb",
+        "PaO2 decreased, SaO2 decreased, normal Hb",
+        "PaO2 normal, SaO2 decreased, normal Hb",
+        "PaO2 normal, SaO2 decreased, chocolate-colored blood"
+      ],
+      answer: 2,
+      bookPage: 25,
+      explanation: "In CO poisoning, carbon monoxide binds hemoglobin more avidly than O2, reducing oxygen saturation (SaO2 decreased) while dissolved oxygen tension (PaO2) remains normal. Chocolate-colored blood with cyanosis is characteristic of methemoglobinemia (Fe3+), whereas anemia has normal PaO2 and SaO2 with decreased Hb."
+    },
+    {
+      topic: "Calcification & Amyloidosis",
+      q: "A patient with long-standing end-stage renal disease on chronic hemodialysis develops carpal tunnel syndrome and arthropathy due to extracellular deposition of β-pleated sheet fibrils. Which protein is responsible?",
+      options: [
+        "Serum amyloid-associated protein (AA)",
+        "Immunoglobulin light chains (AL)",
+        "β2-microglobulin",
+        "Transthyretin"
+      ],
+      answer: 2,
+      bookPage: 26,
+      explanation: "Long-term dialysis leads to systemic amyloidosis via deposition of β2-microglobulin. AL amyloid is associated with multiple myeloma (primary), AA with chronic inflammation (secondary), and transthyretin with age-related amyloidosis."
+    },
+    {
+      topic: "Apoptosis & Necrosis",
+      q: "In the intrinsic (mitochondrial) pathway of apoptosis, which of the following pairs of proteins directly promote survival by inhibiting cytochrome c release and caspase activation?",
+      options: [
+        "BAX and BAK",
+        "Bcl-2 and Bcl-xL",
+        "Fas and FasL",
+        "Perforin and Granzyme B"
+      ],
+      answer: 1,
+      bookPage: 27,
+      explanation: "Bcl-2 and Bcl-xL are anti-apoptotic proteins that stabilize the mitochondrial membrane and prevent cytochrome c release (overexpressed in follicular lymphoma t(14;18)). BAX and BAK are pro-apoptotic, while Fas/FasL and Perforin/Granzyme B belong to the extrinsic pathway."
+    },
+    {
+      topic: "Apoptosis & Necrosis",
+      q: "A renal biopsy from a patient with malignant hypertension shows bright pink, amorphous protein leakage into the arterial vessel walls. Which type of necrosis is this?",
+      options: [
+        "Coagulative necrosis",
+        "Liquefactive necrosis",
+        "Fibrinoid necrosis",
+        "Fat necrosis"
+      ],
+      answer: 2,
+      bookPage: 27,
+      explanation: "Fibrinoid necrosis occurs when vessel wall damage allows fibrin and plasma proteins to leak into the wall, staining bright pink on H&E. It is classically seen in malignant hypertension, vasculitis, and Type III hypersensitivity reactions."
+    },
+    {
+      topic: "Acute Inflammation & Mediators",
+      q: "Which of the following is a recognized cause of a LOW erythrocyte sedimentation rate (ESR)?",
+      options: [
+        "Anemia",
+        "Pregnancy",
+        "Polycythemia",
+        "Kidney disease"
+      ],
+      answer: 2,
+      bookPage: 28,
+      explanation: "Low ESR is caused by hypofibrinogenemia, microcytosis, heart failure, polycythemia, and sickle cell anemia. Anemia, pregnancy, kidney disease, neoplasia, and infection/inflammation all increase ESR."
+    },
+    {
+      topic: "Acute Inflammation & Mediators",
+      q: "Which complement component is primarily responsible for opsonizing bacteria by binding lipopolysaccharide (LPS) and aiding in clearance of antigen-antibody complexes?",
+      options: [
+        "C3a",
+        "C3b",
+        "C5a",
+        "C6–9 (MAC)"
+      ],
+      answer: 1,
+      bookPage: 29,
+      explanation: "C3b opsonizes bacteria (binds LPS) and clears immune complexes; early complement deficiencies (C1–C4) impair this and increase the risk of SLE. C3a and C5a are anaphylatoxins, C5a is also chemotactic for neutrophils, and C6–9 form the MAC."
+    },
+    {
+      topic: "Neutrophil Arrival & Function",
+      q: "A newborn presents with delayed separation of the umbilical cord, recurrent bacterial infections with absent pus formation, and markedly elevated circulating neutrophils. What is the underlying genetic defect?",
+      options: [
+        "LYST gene mutation (microtubule dysfunction)",
+        "CD18 integrin defect",
+        "NADPH oxidase deficiency",
+        "BTK tyrosine kinase mutation"
+      ],
+      answer: 1,
+      bookPage: 30,
+      explanation: "Leukocyte Adhesion Deficiency (LAD) is an autosomal recessive defect in CD18 integrin, impairing tight adhesion and migration of neutrophils. LYST mutation causes Chediak-Higashi syndrome (albinism, giant granules, hemorrhage)."
+    },
+    {
+      topic: "Granulomatous Inflammation",
+      q: "A patient with sarcoidosis develops hypercalcemia. Which mechanism directly explains the elevated serum calcium in granulomatous diseases?",
+      options: [
+        "Ectopic secretion of PTHrP by epithelioid cells",
+        "Macrophage production of 1α-hydroxylase increasing activated vitamin D",
+        "Direct osteoclastic bone destruction mediated by IL-10",
+        "Decreased renal calcium excretion caused by IFN-γ"
+      ],
+      answer: 1,
+      bookPage: 31,
+      explanation: "In granulomatous inflammation (e.g., sarcoidosis, tuberculosis), activated macrophages express 1α-hydroxylase, converting vitamin D to its active form and causing hypercalcemia."
+    },
+    {
+      topic: "Chronic Inflammation & Immunoglobulins",
+      q: "A male infant presents at 8 months of age with recurrent pyogenic sinopulmonary infections and Giardia lamblia diarrhea. Flow cytometry reveals an absence of mature B cells and markedly reduced immunoglobulins of all classes. Which gene is mutated?",
+      options: [
+        "CD40L",
+        "BTK (tyrosine kinase)",
+        "AIRE",
+        "FOXP3"
+      ],
+      answer: 1,
+      bookPage: 32,
+      explanation: "Bruton's X-linked agammaglobulinemia is caused by a BTK gene mutation, preventing B-cell maturation. Infections emerge after 6 months once maternal IgG wanes, with scant lymphoid tissue and susceptibility to Giardia and enterovirus."
+    },
+    {
+      topic: "Chronic Inflammation & Immunoglobulins",
+      q: "Which statement accurately differentiates Toxic Shock Syndrome (TSS) from Toxic Shock-like Syndrome?",
+      options: [
+        "TSS is mediated by S. pyogenes erythrogenic toxin A; Toxic Shock-like Syndrome by S. aureus TSST-1",
+        "TSS is mediated by S. aureus TSST-1 (associated with tampons/nasal packing); Toxic Shock-like Syndrome by S. pyogenes erythrogenic toxin A",
+        "Both are caused exclusively by Gram-negative endotoxin (Lipid A)",
+        "Neither involves polyclonal T-cell activation by superantigens"
+      ],
+      answer: 1,
+      bookPage: 33,
+      explanation: "S. aureus releases TSST-1 (associated with vaginal tampons and nasal packing) causing Toxic Shock Syndrome. S. pyogenes releases erythrogenic toxin A (scarlet fever / painful skin infection) causing Toxic Shock-like Syndrome. Both act as superantigens cross-linking MHC II and the TCR β-chain."
+    },
+    {
+      topic: "Thymus & Related Pathologies",
+      q: "A patient presents with chronic mucocutaneous candidiasis, hypothyroidism, and adrenal insufficiency (Autoimmune Polyendocrine Syndrome Type 1). Which thymic process is impaired?",
+      options: [
+        "Positive selection in the thymic cortex",
+        "Negative selection in the thymic medulla due to an AIRE mutation",
+        "Formation of Hassall's corpuscles in the cortex",
+        "Embryologic development of the 3rd and 4th pharyngeal pouches"
+      ],
+      answer: 1,
+      bookPage: 34,
+      explanation: "APS-1 is caused by an AIRE mutation, impairing negative selection in the thymic medulla and preventing elimination of self-reactive T cells, leading to the 'CHAR' triad (Candidiasis, Hypothyroidism, Adrenal insufficiency, Recurrent candida)."
+    },
+    {
+      topic: "Lymph Node & Spleen",
+      q: "Which set of cytokines specifically promotes the differentiation of naive CD4+ helper T cells into Th17 cells?",
+      options: [
+        "(+): TGF-β, IL-12; (−): IL-6",
+        "(+): TGF-β, IL-1, IL-6; (−): IFN-γ, IL-4",
+        "(+): IL-4, IL-13; (−): TGF-β",
+        "(+): IFN-γ, IL-2; (−): IL-10"
+      ],
+      answer: 1,
+      bookPage: 35,
+      explanation: "Th17 differentiation is promoted by TGF-β, IL-1, and IL-6, and inhibited by IFN-γ and IL-4. Treg differentiation is promoted by TGF-β and IL-12 and inhibited by IL-6."
+    },
+    {
+      topic: "Hypersensitivity & Transplant",
+      q: "Which of the following is the classic clinical example of a Type IV (delayed, T-cell mediated) hypersensitivity reaction among the options below?",
+      options: [
+        "Hyperacute transplant rejection",
+        "Arthus reaction",
+        "Goodpasture's syndrome",
+        "Graft-versus-host disease (GVHD)"
+      ],
+      answer: 3,
+      bookPage: 36,
+      explanation: "Graft-versus-host disease (GVHD), contact dermatitis, Type 1 diabetes, and the Mantoux TB skin test are Type IV hypersensitivity reactions ('4 D's: Dermatitis, Diabetes, Diagnosis [TB], Donor [GVHD]'). Hyperacute rejection and Goodpasture's are Type II; Arthus reaction is Type III."
+    },
+    {
+      topic: "Transfusion Reactions",
+      q: "A patient develops dyspnea, fever, hypotension, and bilateral pulmonary edema with interstitial infiltrates 2 hours after a blood transfusion. What is the key clinical feature that differentiates TRALI from TACO?",
+      options: [
+        "TRALI presents with fever and hypotension; TACO is afebrile and hypertensive",
+        "TRALI is afebrile and hypertensive; TACO presents with fever and hypotension",
+        "TRALI is mediated by donor IgA allergy; TACO is caused by preformed cytokines",
+        "TRALI occurs 24 hours to 2 weeks post-transfusion; TACO occurs immediately"
+      ],
+      answer: 0,
+      bookPage: 38,
+      explanation: "TRALI (Transfusion-Related Acute Lung Injury) follows a two-hit mechanism causing capillary leak, fever, and hypotension. TACO (volume overload) is afebrile and hypertensive."
+    },
+    {
+      topic: "Vaccines & Oncogenes",
+      q: "Which of the following vaccines is a live attenuated vaccine contraindicated in pregnant and immunocompromised patients?",
+      options: [
+        "Hepatitis B (HBV)",
+        "Inactivated polio vaccine (IPV)",
+        "Yellow fever",
+        "Rabies"
+      ],
+      answer: 2,
+      bookPage: 39,
+      explanation: "Yellow fever (along with BCG, varicella, OPV, MMR, rotavirus/oral typhoid, intranasal influenza) is a live attenuated vaccine ('BOYS LOVE THE CRIME'). HBV is a subunit vaccine; IPV and rabies are inactivated ('RIP ACE')."
+    },
+    {
+      topic: "Vaccines & Oncogenes",
+      q: "Amplification of the CCND1 (Cyclin D1) oncogene is classically associated with which malignancy?",
+      options: [
+        "Burkitt lymphoma",
+        "Mantle cell lymphoma",
+        "Neuroblastoma",
+        "Gastrointestinal stromal tumor (GIST)"
+      ],
+      answer: 1,
+      bookPage: 40,
+      explanation: "CCND1 (Cyclin D1) regulates the cell cycle and is associated with Mantle cell lymphoma ('The Cycle of the earth's mantle'). Burkitt lymphoma is c-MYC, neuroblastoma is N-MYC, and GIST is KIT."
+    },
+    {
+      topic: "Pharmacology & Chemotoxicity",
+      q: "Which chemotherapeutic agent inhibits microtubule depolymerization (hyperstabilizing M-phase) and is notably associated with peripheral neuropathy?",
+      options: [
+        "Vincristine",
+        "Paclitaxel",
+        "Etoposide",
+        "Bleomycin"
+      ],
+      answer: 1,
+      bookPage: 41,
+      explanation: "Taxanes (paclitaxel) hyperstabilize microtubules and prevent depolymerization ('Paclitaxel Prevents dePolymerization'). Vinca alkaloids (vincristine/vinblastine) bind β-tubulin to prevent polymerization, etoposide inhibits Topoisomerase II, and bleomycin generates free radicals."
+    },
+    {
+      topic: "HIV & Antiretrovirals",
+      q: "Which antiretroviral medication binds directly to the gp41 envelope protein to prevent viral fusion and entry into the host CD4+ cell?",
+      options: [
+        "Maraviroc",
+        "Enfuvirtide",
+        "Dolutegravir",
+        "Nevirapine"
+      ],
+      answer: 1,
+      bookPage: 47,
+      explanation: "Enfuvirtide binds gp41 to block fusion/entry ('The TIDE fuses with the ROC!'). Maraviroc binds CCR5 (inhibiting gp120), dolutegravir is an integrase inhibitor ('-tegra'), and nevirapine is an NNRTI ('-vir-')."
+    }
+  ];
+
+  const LETTERS = ["A", "B", "C", "D"];
+
+  let currentIndex = 0;
+  let score = 0;
+  let questionStartTime = 0;
+  let timerInterval = null;
+  let results = [];
+
+  const startScreen = document.getElementById("start-screen");
+  const quizScreen = document.getElementById("quiz-screen");
+  const reportScreen = document.getElementById("report-screen");
+
+  const qCurrentEl = document.getElementById("q-current");
+  const qTotalEl = document.getElementById("q-total");
+  const qScoreEl = document.getElementById("q-score");
+  const timerEl = document.getElementById("question-timer");
+  const progressFillEl = document.getElementById("progress-fill");
+
+  const topicBadgeEl = document.getElementById("topic-badge");
+  const questionTextEl = document.getElementById("question-text");
+  const optionsListEl = document.getElementById("options-list");
+
+  const feedbackPanelEl = document.getElementById("feedback-panel");
+  const verdictBadgeEl = document.getElementById("verdict-badge");
+  const timeSpentLabelEl = document.getElementById("time-spent-label");
+  const explanationTextEl = document.getElementById("explanation-text");
+  const bookPageTagEl = document.getElementById("book-page-tag");
+  const nextBtn = document.getElementById("next-btn");
+
+  const statScoreEl = document.getElementById("stat-score");
+  const statPercentEl = document.getElementById("stat-percent");
+  const statTotalTimeEl = document.getElementById("stat-total-time");
+  const statAvgTimeEl = document.getElementById("stat-avg-time");
+  const topicListEl = document.getElementById("topic-list");
+  const toggleMissedBtn = document.getElementById("toggle-missed-btn");
+  const missedSectionEl = document.getElementById("missed-section");
+
+  function showScreen(screen) {
+    startScreen.classList.remove("active");
+    quizScreen.classList.remove("active");
+    reportScreen.classList.remove("active");
+    screen.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function formatMMSS(totalSeconds) {
+    const secs = Math.max(0, Math.floor(totalSeconds));
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
+
+  function startQuiz() {
+    currentIndex = 0;
+    score = 0;
+    results = [];
+    qTotalEl.textContent = QUESTIONS.length;
+    qScoreEl.textContent = "0";
+    missedSectionEl.classList.remove("visible");
+    missedSectionEl.innerHTML = "";
+    toggleMissedBtn.textContent = "Review Missed Questions";
+    showScreen(quizScreen);
+    loadQuestion();
+  }
+
+  function startTimer() {
+    stopTimer();
+    questionStartTime = Date.now();
+    timerEl.textContent = "0:00";
+    timerEl.classList.add("running");
+    timerInterval = setInterval(() => {
+      const elapsed = (Date.now() - questionStartTime) / 1000;
+      timerEl.textContent = formatMMSS(elapsed);
+    }, 250);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    timerEl.classList.remove("running");
+  }
+
+  function loadQuestion() {
+    const item = QUESTIONS[currentIndex];
+    qCurrentEl.textContent = currentIndex + 1;
+    qScoreEl.textContent = score;
+    progressFillEl.style.width = `${(currentIndex / QUESTIONS.length) * 100}%`;
+
+    topicBadgeEl.textContent = item.topic;
+    questionTextEl.textContent = item.q;
+    optionsListEl.innerHTML = "";
+    feedbackPanelEl.classList.remove("visible");
+
+    item.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}.</span><span>${optText}</span>`;
+      btn.addEventListener("click", () => handleAnswer(idx, btn));
+      optionsListEl.appendChild(btn);
+    });
+
+    nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "View Final Report" : "Next Question";
+    startTimer();
+  }
+
+  function handleAnswer(selectedIdx, selectedBtn) {
+    stopTimer();
+    const elapsedSec = (Date.now() - questionStartTime) / 1000;
+    timerEl.textContent = formatMMSS(elapsedSec);
+
+    const item = QUESTIONS[currentIndex];
+    const isCorrect = selectedIdx === item.answer;
+    if (isCorrect) score++;
+    qScoreEl.textContent = score;
+
+    results.push({
+      index: currentIndex,
+      topic: item.topic,
+      q: item.q,
+      options: item.options,
+      selectedIdx,
+      correctIdx: item.answer,
+      isCorrect,
+      timeSec: elapsedSec,
+      bookPage: item.bookPage,
+      explanation: item.explanation
+    });
+
+    const buttons = optionsListEl.querySelectorAll(".option-btn");
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === selectedIdx && isCorrect) {
+        btn.classList.add("selected-correct");
+      } else if (idx === selectedIdx && !isCorrect) {
+        btn.classList.add("selected-wrong");
+      } else if (idx === item.answer && !isCorrect) {
+        btn.classList.add("reveal-correct");
+      } else {
+        btn.classList.add("dimmed");
+      }
+    });
+
+    verdictBadgeEl.className = `verdict-badge ${isCorrect ? "correct" : "incorrect"}`;
+    verdictBadgeEl.textContent = isCorrect
+      ? "✓ Correct!"
+      : `✕ Incorrect (Correct answer: ${LETTERS[item.answer]})`;
+
+    timeSpentLabelEl.textContent = `Time: ${elapsedSec.toFixed(1)}s`;
+    explanationTextEl.textContent = item.explanation;
+    bookPageTagEl.textContent = `Book Page ${item.bookPage}`;
+    feedbackPanelEl.classList.add("visible");
+    progressFillEl.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+  }
+
+  function showReport() {
+    showScreen(reportScreen);
+
+    const totalTimeSec = results.reduce((sum, r) => sum + r.timeSec, 0);
+    const avgTimeSec = results.length ? totalTimeSec / results.length : 0;
+    const pct = Math.round((score / QUESTIONS.length) * 100);
+
+    statScoreEl.textContent = `${score} / ${QUESTIONS.length}`;
+    statPercentEl.textContent = `${pct}%`;
+    statTotalTimeEl.textContent = formatMMSS(totalTimeSec);
+    statAvgTimeEl.textContent = `${avgTimeSec.toFixed(1)}s`;
+
+    // Topic aggregation
+    const topicMap = {};
+    results.forEach(r => {
+      if (!topicMap[r.topic]) {
+        topicMap[r.topic] = { correct: 0, total: 0 };
+      }
+      topicMap[r.topic].total++;
+      if (r.isCorrect) topicMap[r.topic].correct++;
+    });
+
+    const topicsSorted = Object.entries(topicMap)
+      .map(([name, data]) => ({
+        name,
+        correct: data.correct,
+        total: data.total,
+        pct: Math.round((data.correct / data.total) * 100)
+      }))
+      .sort((a, b) => a.pct - b.pct);
+
+    topicListEl.innerHTML = "";
+    topicsSorted.forEach(t => {
+      const isWeak = t.pct < 60;
+      const row = document.createElement("div");
+      row.className = `topic-row ${isWeak ? "weak" : ""}`;
+      row.innerHTML = `
+        <div class="topic-row-header">
+          <span class="topic-name">${t.name}</span>
+          <div class="topic-meta">
+            <span>${t.correct}/${t.total} (${t.pct}%)</span>
+            <span class="${isWeak ? "weak-badge" : "strong-badge"}">${isWeak ? "Weak Area" : "Strong"}</span>
+          </div>
+        </div>
+        <div class="topic-bar-track">
+          <div class="topic-bar-fill ${isWeak ? "weak-fill" : ""}" style="width: ${t.pct}%"></div>
+        </div>
+      `;
+      topicListEl.appendChild(row);
+    });
+
+    // Build missed questions section
+    const missed = results.filter(r => !r.isCorrect);
+    if (missed.length === 0) {
+      toggleMissedBtn.style.display = "none";
+      missedSectionEl.innerHTML = "";
+    } else {
+      toggleMissedBtn.style.display = "inline-flex";
+      toggleMissedBtn.textContent = `Review Missed Questions (${missed.length})`;
+      missedSectionEl.innerHTML = missed.map(m => `
+        <div class="missed-card">
+          <span class="topic-badge">${m.topic}</span>
+          <div class="missed-q">Q${m.index + 1}. ${m.q}</div>
+          <div class="missed-answers">
+            <div>Your answer: <strong>${LETTERS[m.selectedIdx]}. ${m.options[m.selectedIdx]}</strong></div>
+            <div>Correct answer: <strong class="correct-text">${LETTERS[m.correctIdx]}. ${m.options[m.correctIdx]}</strong></div>
+          </div>
+          <div class="explanation-box">
+            <div>${m.explanation}</div>
+            <span class="book-page-tag">Book Page ${m.bookPage}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+  }
+
+  document.getElementById("start-btn").addEventListener("click", startQuiz);
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < QUESTIONS.length - 1) {
+      currentIndex++;
+      loadQuestion();
+    } else {
+      showReport();
+    }
+  });
+  document.getElementById("retake-btn").addEventListener("click", startQuiz);
+  toggleMissedBtn.addEventListener("click", () => {
+    const isVisible = missedSectionEl.classList.toggle("visible");
+    const missedCount = results.filter(r => !r.isCorrect).length;
+    toggleMissedBtn.textContent = isVisible
+      ? "Hide Missed Questions"
+      : `Review Missed Questions (${missedCount})`;
+  });
+</script>
+</body>
+</html>
