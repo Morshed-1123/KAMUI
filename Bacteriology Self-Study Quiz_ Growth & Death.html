@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bacteriology Self-Study Quiz: Growth &amp; Death</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS (STRICTLY 4 COLORS: BLACK, WHITE, ASH, LIGHT BLUE)
+       ============================================================ */
+    :root {
+      --bg: #0b0e14;
+      --surface: #161b26;
+      --surface-light: #1e2536;
+      --border: #2a3346;
+      --text: #ffffff;
+      --text-muted: #9ca3af;
+      --text-body: #cbd5e1;
+      --accent: #8fd3ff;
+      --accent-dark: #0b0e14;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 40px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 32px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-light);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* ============================================================
+       START SCREEN
+       ============================================================ */
+    .start-screen {
+      margin-top: 28px;
+    }
+
+    .start-title {
+      font-size: 2.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .start-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 22px 28px;
+    }
+
+    .start-subtitle {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .start-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       TOP BAR & PROGRESS
+       ============================================================ */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      min-width: 72px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* ============================================================
+       QUESTION CARD
+       ============================================================ */
+    .quiz-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 18px 22px;
+    }
+
+    .topic-pill {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      color: var(--accent);
+      background-color: var(--bg);
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    /* ============================================================
+       FIGURE 3-1 BOX
+       ============================================================ */
+    .figure-wrapper {
+      margin-bottom: 18px;
+    }
+
+    .figure-box {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 10px;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .figure-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      cursor: zoom-in;
+    }
+
+    /* ============================================================
+       OPTIONS (A-E)
+       ============================================================ */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.42;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.dimmed {
+      color: var(--text-muted);
+      opacity: 0.55;
+      background-color: var(--surface);
+    }
+
+    .option-btn.correct {
+      border: 2px solid var(--accent);
+      background-color: var(--bg);
+      color: var(--text);
+      opacity: 1;
+    }
+
+    .option-btn.wrong {
+      border: 2px solid var(--text);
+      background-color: var(--bg);
+      color: var(--text);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       FEEDBACK & EXPLANATION
+       ============================================================ */
+    .feedback-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .status-pill.incorrect {
+      color: var(--text);
+    }
+
+    .time-spent-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .explanation-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+    }
+
+    .explanation-text {
+      font-size: 0.96rem;
+      color: var(--text-body);
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+
+    .page-pill {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    /* ============================================================
+       EXAMINATION REPORT
+       ============================================================ */
+    .report-title {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .topics-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px;
+      margin-bottom: 22px;
+    }
+
+    .topics-heading {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .topic-row {
+      margin-bottom: 16px;
+    }
+
+    .topic-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .topic-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.95rem;
+    }
+
+    .topic-row-label {
+      color: var(--text);
+    }
+
+    .topic-badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      background-color: var(--bg);
+      white-space: nowrap;
+    }
+
+    .topic-bar-track {
+      width: 100%;
+      height: 7px;
+      background-color: var(--surface-light);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 999px;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       REVIEW MISSED SCREEN
+       ============================================================ */
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .review-counter {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .review-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .review-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       LIGHTBOX MODAL FOR FIGURE 3-1
+       ============================================================ */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 14, 20, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .lightbox-content {
+      width: 100%;
+      max-width: 680px;
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .lightbox-content svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="start-screen" class="start-screen">
+      <h1 class="start-title">Growth &amp; Death self-study quiz</h1>
+      <div class="start-card">
+        <p class="start-subtitle">45 questions, one at a time.</p>
+        <p class="start-desc">
+          Each answer opens a full explanation with the book page number. A timer runs on every question, and a report follows the last one. Works offline.
+        </p>
+        <button id="start-btn" class="btn-primary">Start now</button>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden">
+      <div class="quiz-topbar">
+        <span id="question-counter">Question 1 of 45</span>
+        <span id="timer-pill" class="timer-pill">0:00</span>
+        <span id="score-display">Score 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div id="topic-pill" class="topic-pill">Growth Cycle</div>
+        <h2 id="question-text" class="question-text"></h2>
+
+        <div id="figure-container" class="figure-wrapper hidden">
+          <div id="figure-box" class="figure-box" role="button" tabindex="0" aria-label="Zoom Figure 3-1">
+            <!-- Inline SVG populated via JS -->
+          </div>
+          <div id="figure-zoom-label" class="figure-caption">Tap figure to zoom</div>
+        </div>
+
+        <div id="options-list" class="options-list"></div>
+
+        <div id="feedback-section" class="hidden">
+          <div class="feedback-row">
+            <span id="status-pill" class="status-pill"></span>
+            <span id="time-spent-text" class="time-spent-text"></span>
+          </div>
+          <div class="explanation-box">
+            <p id="explanation-text" class="explanation-text"></p>
+            <span id="page-pill" class="page-pill"></span>
+          </div>
+          <button id="next-btn" class="btn-primary">Next question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REPORT SCREEN ==================== -->
+    <section id="report-screen" class="hidden">
+      <h1 class="report-title">Examination report</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="report-score" class="stat-value">0 / 45</div>
+          <div class="stat-label">Score</div>
+        </div>
+        <div class="stat-card">
+          <div id="report-percent" class="stat-value">0%</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat-card">
+          <div id="report-total-time" class="stat-value">0m 00s</div>
+          <div class="stat-label">Total time</div>
+        </div>
+        <div class="stat-card">
+          <div id="report-avg-time" class="stat-value">0.0s</div>
+          <div class="stat-label">Average per question</div>
+        </div>
+      </div>
+
+      <div class="topics-card">
+        <h2 class="topics-heading">Topics and weak areas</h2>
+        <div id="topics-list"></div>
+      </div>
+
+      <div class="report-actions">
+        <button id="retake-btn" class="btn-primary">Retake quiz</button>
+        <button id="review-missed-btn" class="btn-secondary hidden">Review missed questions (0)</button>
+      </div>
+    </section>
+
+    <!-- ==================== REVIEW MISSED SCREEN ==================== -->
+    <section id="review-screen" class="hidden">
+      <div class="review-header">
+        <span id="review-counter" class="review-counter">Missed 1 of 1</span>
+        <button id="back-to-report-btn" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Back to report</button>
+      </div>
+      <div class="quiz-card">
+        <div id="review-topic-pill" class="topic-pill"></div>
+        <h2 id="review-question-text" class="question-text"></h2>
+
+        <div id="review-figure-container" class="figure-wrapper hidden">
+          <div id="review-figure-box" class="figure-box" role="button" tabindex="0" aria-label="Zoom Figure 3-1"></div>
+          <div id="review-figure-zoom-label" class="figure-caption">Tap figure to zoom</div>
+        </div>
+
+        <div id="review-options-list" class="options-list" style="margin-bottom: 16px;"></div>
+
+        <div class="explanation-box">
+          <p id="review-explanation-text" class="explanation-text"></p>
+          <span id="review-page-pill" class="page-pill"></span>
+        </div>
+
+        <div class="review-nav">
+          <button id="review-prev-btn" class="btn-secondary">Previous</button>
+          <button id="review-next-btn" class="btn-primary">Next missed</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-overlay" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Figure 3-1 zoomed view">
+    <div id="lightbox-content" class="lightbox-content"></div>
+    <button id="lightbox-close-btn" class="btn-primary" style="padding: 12px 26px;">Close figure</button>
+  </div>
+
+  <script>
+    /* ============================================================
+       FIGURE 3-1 INLINE SVG (BACTERIAL GROWTH CURVE)
+       ============================================================ */
+    const FIGURE_3_1_SVG = `
+      <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3-1 Growth curve of bacteria showing lag phase a, log phase b, stationary phase c, and death phase d">
+        <!-- Shaded plot area -->
+        <rect x="48" y="16" width="452" height="236" fill="#f7dac2" />
+        <!-- Axes -->
+        <line x1="48" y1="16" x2="48" y2="252" stroke="#111111" stroke-width="2" />
+        <line x1="48" y1="252" x2="500" y2="252" stroke="#111111" stroke-width="2" />
+        <!-- Time tick marks -->
+        <line x1="100" y1="252" x2="100" y2="241" stroke="#111111" stroke-width="1.6" />
+        <line x1="154" y1="252" x2="154" y2="241" stroke="#111111" stroke-width="1.6" />
+        <line x1="208" y1="252" x2="208" y2="241" stroke="#111111" stroke-width="1.6" />
+        <line x1="262" y1="252" x2="262" y2="241" stroke="#111111" stroke-width="1.6" />
+        <line x1="316" y1="252" x2="316" y2="241" stroke="#111111" stroke-width="1.6" />
+        <line x1="370" y1="252" x2="370" y2="241" stroke="#111111" stroke-width="1.6" />
+        <line x1="424" y1="252" x2="424" y2="241" stroke="#111111" stroke-width="1.6" />
+        <line x1="478" y1="252" x2="478" y2="241" stroke="#111111" stroke-width="1.6" />
+        <!-- Growth curve path -->
+        <path d="M 60 238 C 78 238, 90 226, 98 206 L 154 78 C 166 52, 186 42, 208 42 L 266 42 C 288 42, 304 54, 326 76 L 464 234"
+              fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Phase divider tick marks on curve -->
+        <line x1="84" y1="204" x2="108" y2="220" stroke="#111111" stroke-width="1.8" />
+        <line x1="168" y1="36" x2="188" y2="62" stroke="#111111" stroke-width="1.8" />
+        <line x1="292" y1="34" x2="274" y2="60" stroke="#111111" stroke-width="1.8" />
+        <!-- Phase labels -->
+        <text x="64" y="216" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#111111">a</text>
+        <text x="114" y="132" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#111111">b</text>
+        <text x="228" y="34" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#111111">c</text>
+        <text x="386" y="136" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#111111">d</text>
+        <!-- Axis titles -->
+        <text x="-134" y="28" transform="rotate(-90)" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#111111">Log number of cells</text>
+        <text x="274" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#111111">Time</text>
+      </svg>
+    `;
+
+    /* ============================================================
+       45 QUESTIONS (BOOK PAGES ONLY: 14, 15, 16, 94)
+       BALANCED ANSWER DISTRIBUTION: 9 A, 9 B, 9 C, 9 D, 9 E
+       ============================================================ */
+    const QUESTIONS = [
+      {
+        topic: "Growth Cycle",
+        q: "When microbiologists refer to bacterial \"growth,\" what are they primarily measuring?",
+        options: [
+          "Increase in the number of bacterial cells",
+          "Increase in the dry weight of a single bacterium",
+          "Increase in the length of a bacterium before division",
+          "Expansion of the peptidoglycan cell wall volume",
+          "Accumulation of intracellular glycogen granules"
+        ],
+        answer: 0, // A
+        page: 14,
+        explanation: "Unlike measuring human growth by weight (ounces) or height (inches), bacterial growth refers to an increase in the number of bacteria."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "Bacteria reproduce by binary fission, meaning one cell divides into two, two into four, and so on. If you start with 1 bacterium, how many cells are present after 4 generations?",
+        options: [
+          "4 cells",
+          "8 cells",
+          "16 cells",
+          "32 cells",
+          "64 cells"
+        ],
+        answer: 2, // C
+        page: 14,
+        explanation: "Exponential (logarithmic) growth follows 2ⁿ. After 4 generations: 2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16 bacteria."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "What is the approximate doubling (generation) time of Escherichia coli under optimal conditions?",
+        options: [
+          "2 minutes",
+          "5 minutes",
+          "10 minutes",
+          "12 minutes",
+          "20 minutes"
+        ],
+        answer: 4, // E
+        page: 14,
+        explanation: "The doubling time ranges from as little as 20 minutes for E. coli to 18–24 hours for Mycobacterium tuberculosis. Because of exponential growth, 1 E. coli can produce over 1 million cells in about 7 hours."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "Approximately how long does it take for 1 Escherichia coli cell to produce over 1 million cells?",
+        options: [
+          "About 1 hour",
+          "About 2 hours",
+          "About 4 hours",
+          "About 7 hours",
+          "About 24 hours"
+        ],
+        answer: 3, // D
+        page: 14,
+        explanation: "With a 20-minute generation time, 1 E. coli goes through ~21 generations in 7 hours (2²⁰ ≈ 1,048,576 cells)."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "Which human pathogen has a very long doubling (generation) time of 18 to 24 hours?",
+        options: [
+          "Escherichia coli",
+          "Mycobacterium tuberculosis",
+          "Neisseria gonorrhoeae",
+          "Salmonella enterica",
+          "Clostridium difficile"
+        ],
+        answer: 1, // B
+        page: 14,
+        explanation: "Mycobacterium tuberculosis divides very slowly (18–24 hours), which explains why it takes weeks to form visible colonies on culture media and why tuberculosis progresses more slowly than acute E. coli infections."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "Look at Figure 3-1. What happens during phase a (the lag phase)?",
+        options: [
+          "Metabolic activity occurs and nutrients are incorporated, but cells do not divide",
+          "Rapid cell division occurs at a constant logarithmic rate",
+          "The number of new cells produced equals the number of cells dying",
+          "Viable bacteria decline exponentially due to exhausted nutrients",
+          "Endospores immediately germinate into dividing vegetative cells"
+        ],
+        answer: 0, // A
+        page: 14,
+        hasFigure: true,
+        explanation: "During the lag phase (phase a), bacteria adapt to the new medium, synthesize enzymes, and incorporate nutrients, showing metabolic activity without cell division."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "In Figure 3-1, which phase represents the log (logarithmic or exponential) phase, where rapid cell division occurs?",
+        options: [
+          "Phase a",
+          "Phase c",
+          "Phase d",
+          "Phase b",
+          "Both phases a and d"
+        ],
+        answer: 3, // D
+        page: 14,
+        hasFigure: true,
+        explanation: "Phase b is the log phase. Cells are actively dividing at their maximum rate, producing a straight upward slope on a semi-log plot of log cell number versus time."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "In Figure 3-1, why are many antibiotics such as penicillin most efficacious during phase b?",
+        options: [
+          "Cells have stopped taking up nutrients and are dormant",
+          "Toxic waste products are already killing the bacteria",
+          "Penicillin disrupts biosynthetic processes in actively dividing bacteria",
+          "The cell membrane becomes completely impermeable during phase b",
+          "Host ATP is depleted by obligate intracellular growth"
+        ],
+        answer: 2, // C
+        page: 14,
+        hasFigure: true,
+        explanation: "Antibiotics like penicillin target cell wall synthesis and other biosynthetic pathways that are maximally active during the log phase (phase b)."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "In Figure 3-1, what defines phase c (the stationary phase, also called steady state)?",
+        options: [
+          "Zero metabolic activity and no DNA replication",
+          "Complete death of all bacteria in the culture",
+          "Doubling time drops to its absolute minimum",
+          "Oxygen becomes toxic to all facultative bacteria",
+          "Nutrient depletion or toxic products slow growth until new cells balance dying cells"
+        ],
+        answer: 4, // E
+        page: 14,
+        hasFigure: true,
+        explanation: "In the stationary phase (phase c), limited nutrients and accumulated toxic metabolites cause the rate of cell division to equal the rate of cell death, creating a flat plateau."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "In Figure 3-1, what does phase d represent?",
+        options: [
+          "Adaptation to a new liquid medium",
+          "Death phase: a decline in the number of viable bacteria",
+          "Exponential increase in cell count",
+          "Steady state equilibrium between division and death",
+          "Transition from fermentation to the Krebs cycle"
+        ],
+        answer: 1, // B
+        page: 14,
+        hasFigure: true,
+        explanation: "Phase d is the death phase, during which most cells are dying because nutrients have been exhausted and toxic products accumulate."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "Besides bacterial species, which set of environmental factors alters the doubling time of bacteria?",
+        options: [
+          "Atmospheric pressure, gravity, and sound waves",
+          "Visible light wavelength and magnetic fields",
+          "Amount of nutrients, temperature, and pH",
+          "Presence of eukaryotic mitosis spindles",
+          "Host blood type alone"
+        ],
+        answer: 2, // C
+        page: 14,
+        explanation: "Doubling time varies not only by species but also with nutrient availability, temperature, pH, and other environmental factors."
+      },
+      {
+        topic: "Growth Cycle",
+        q: "How does the reproduction of bacteria fundamentally differ from that of eukaryotic cells?",
+        options: [
+          "Bacteria reproduce by binary fission, whereas eukaryotic cells reproduce by mitosis",
+          "Bacteria reproduce by mitosis, whereas eukaryotic cells reproduce by binary fission",
+          "Bacteria reproduce by budding only",
+          "Eukaryotic cells divide without replicating DNA",
+          "Bacteria require host ATP to undergo binary fission"
+        ],
+        answer: 0, // A
+        page: 16,
+        explanation: "As highlighted in the chapter Pearls, bacteria reproduce by binary fission (simple division into two cells), whereas eukaryotic cells reproduce by mitosis."
+      },
+      {
+        topic: "Intracellular Growth",
+        q: "Which group of bacterial pathogens can only grow within living host cells and are therefore called obligate intracellular pathogens?",
+        options: [
+          "Escherichia, Salmonella, and Shigella",
+          "Mycobacterium and Neisseria",
+          "Clostridium and Bordetella",
+          "Staphylococcus and Streptococcus",
+          "Chlamydia, Rickettsia, Ehrlichia, and Anaplasma"
+        ],
+        answer: 4, // E
+        page: 14,
+        explanation: "Unlike most bacteria that grow on artificial laboratory media, Chlamydia, Rickettsia, Ehrlichia, and Anaplasma are obligate intracellular pathogens."
+      },
+      {
+        topic: "Intracellular Growth",
+        q: "Why can obligate intracellular bacterial pathogens such as Chlamydia and Rickettsia not grow on artificial laboratory media?",
+        options: [
+          "They lack DNA and RNA entirely",
+          "They cannot produce sufficient ATP and must use host-cell ATP",
+          "They are instantly destroyed by iron in artificial agar",
+          "They lack ribosomes to translate proteins",
+          "They cannot survive outside a negative-pressure isolation room"
+        ],
+        answer: 1, // B
+        page: 15,
+        explanation: "Typically, obligate intracellular pathogens cannot synthesize enough adenosine triphosphate (ATP) on their own and must rely on ATP produced by the living host cell."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "For most bacteria, what specific role does oxygen play in the final steps of energy production?",
+        options: [
+          "It directly chelates ferric ions",
+          "It converts pyruvic acid into lactic acid",
+          "It acts as a pH indicator in culture media",
+          "It acts as the hydrogen acceptor",
+          "It stabilizes the peptidoglycan cross-links"
+        ],
+        answer: 3, // D
+        page: 15,
+        explanation: "Oxygen enhances metabolism and growth by serving as the final hydrogen acceptor in the energy-production pathway."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "What two toxic molecules are generated as by-products when bacteria use oxygen for metabolism?",
+        options: [
+          "Hydrogen peroxide (H₂O₂) and superoxide (O₂⁻)",
+          "Lactic acid and pyruvic acid",
+          "Carbon dioxide (CO₂) and water (H₂O)",
+          "Enterobactin and transferrin",
+          "Phenol red and hypochlorite"
+        ],
+        answer: 0, // A
+        page: 15,
+        explanation: "Using oxygen generates reactive, toxic molecules: superoxide (O₂⁻) and hydrogen peroxide (H₂O₂), which must be detoxified for the cell to survive."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "Which enzyme converts toxic superoxide (O₂⁻) into hydrogen peroxide (H₂O₂)?",
+        options: [
+          "Catalase",
+          "DNA polymerase",
+          "Superoxide dismutase",
+          "Lysozyme",
+          "Transferrin"
+        ],
+        answer: 2, // C
+        page: 15,
+        explanation: "Detoxification is a two-step enzymatic process: superoxide dismutase converts O₂⁻ to H₂O₂, and then catalase breaks down H₂O₂."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "What does the enzyme catalase convert hydrogen peroxide (H₂O₂) into?",
+        options: [
+          "Superoxide and ATP",
+          "Pyruvic acid and CO₂",
+          "Lactic acid and water",
+          "Ferric ion and oxygen",
+          "Harmless water and oxygen molecules"
+        ],
+        answer: 4, // E
+        page: 15,
+        explanation: "Catalase reduces H₂O₂ to harmless water (H₂O) and oxygen (O₂) molecules. The catalase test is also an important diagnostic test in the clinical lab."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "How are obligate aerobes such as Mycobacterium tuberculosis characterized with respect to oxygen?",
+        options: [
+          "They are killed rapidly by any exposure to oxygen",
+          "They require oxygen to grow because their ATP-generating system depends on oxygen as the hydrogen acceptor",
+          "They use fermentation when oxygen is present and respiration when it is absent",
+          "They lack both superoxide dismutase and catalase",
+          "They grow only inside living host cells"
+        ],
+        answer: 1, // B
+        page: 15,
+        explanation: "Obligate aerobes cannot grow without oxygen because their ATP generation relies on oxygen as the final hydrogen acceptor."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "How do facultative anaerobes such as Escherichia coli generate ATP?",
+        options: [
+          "Exclusively by fermentation even when oxygen is abundant",
+          "Exclusively by using host-cell ATP",
+          "Exclusively by the Krebs cycle without ever fermenting",
+          "By respiration using oxygen if present, and by fermentation in the absence of sufficient oxygen",
+          "By converting ferric iron into glucose"
+        ],
+        answer: 3, // D
+        page: 15,
+        explanation: "Facultative anaerobes are metabolically flexible: they use oxygen for respiration when available (growing faster) and switch to fermentation when oxygen is scarce."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "Why can obligate anaerobes not grow in the presence of oxygen?",
+        options: [
+          "They cannot import glucose across their cell membrane",
+          "They lack peptidoglycan in their cell wall",
+          "They lack either superoxide dismutase or catalase, or both",
+          "They cannot produce pyruvic acid",
+          "They already use oxygen as a siderophore"
+        ],
+        answer: 2, // C
+        page: 15,
+        explanation: "Without superoxide dismutase and/or catalase, obligate anaerobes cannot detoxify O₂⁻ and H₂O₂. Some survive without growing, while others are killed rapidly by oxygen."
+      },
+      {
+        topic: "Oxygen & Enzymes",
+        q: "In medical practice, why are obligate aerobes and facultative bacteria often grouped together and simply called \"aerobes\"?",
+        options: [
+          "To distinguish them from anaerobes, which are handled differently in the lab and treated with different antibiotics",
+          "Because facultative bacteria cannot ferment sugars",
+          "Because obligate anaerobes and obligate aerobes share the same catalase profile",
+          "Because facultative bacteria cannot grow on artificial media",
+          "Because all three groups require negative-pressure isolation"
+        ],
+        answer: 0, // A
+        page: 15,
+        explanation: "Clinically, both aerobes and facultatives grow in the presence of oxygen, so grouping them helps separate them from anaerobes, which require special lab handling and different antibiotics."
+      },
+      {
+        topic: "Fermentation",
+        q: "Which two Neisseria species can historically be distinguished from each other based on fermentation of glucose or maltose?",
+        options: [
+          "N. meningitidis and E. coli",
+          "N. gonorrhoeae and Salmonella",
+          "N. gonorrhoeae and M. tuberculosis",
+          "N. meningitidis and Shigella",
+          "N. gonorrhoeae and N. meningitidis"
+        ],
+        answer: 4, // E
+        page: 15,
+        explanation: "Neisseria gonorrhoeae and Neisseria meningitidis can be differentiated by their ability to ferment glucose versus maltose."
+      },
+      {
+        topic: "Fermentation",
+        q: "Fermentation of which sugar historically differentiates Escherichia coli from Salmonella and Shigella?",
+        options: [
+          "Maltose",
+          "Lactose",
+          "Sucrose",
+          "Ribose",
+          "Galactose"
+        ],
+        answer: 1, // B
+        page: 15,
+        explanation: "E. coli can be distinguished from Salmonella and Shigella based on lactose fermentation."
+      },
+      {
+        topic: "Fermentation",
+        q: "What is the chemical pathway of sugar fermentation in bacteria?",
+        options: [
+          "Conversion of glucose directly into CO₂ and H₂O via the Krebs cycle",
+          "Conversion of amino acids into superoxide and H₂O₂",
+          "Conversion of ferric ion into transferrin",
+          "Breakdown of a sugar to pyruvic acid and then, usually, to lactic acid in the absence of oxygen",
+          "Breakdown of peptidoglycan into ATP"
+        ],
+        answer: 3, // D
+        page: 15,
+        explanation: "Fermentation occurs in the absence of oxygen: a sugar (e.g., glucose, maltose, lactose) is broken down to pyruvic acid and usually to lactic acid."
+      },
+      {
+        topic: "Fermentation",
+        q: "When oxygen is present, pyruvate produced by glycolysis enters the Krebs cycle and is metabolized to which two final products?",
+        options: [
+          "CO₂ and H₂O",
+          "Lactic acid and H₂O₂",
+          "Superoxide and ethanol",
+          "Enterobactin and iron",
+          "Glucose and maltose"
+        ],
+        answer: 0, // A
+        page: 15,
+        explanation: "In the presence of oxygen, pyruvate enters the Krebs cycle (oxidation/tricarboxylic acid cycle) and yields CO₂ and H₂O, generating far more ATP than glycolysis alone."
+      },
+      {
+        topic: "Fermentation",
+        q: "Why do facultative bacteria grow faster in the presence of oxygen than in its absence?",
+        options: [
+          "Oxygen prevents the production of pyruvic acid",
+          "Fermentation stops cell division completely",
+          "The Krebs cycle generates much more ATP than the glycolytic/fermentation cycle",
+          "Phenol red speeds up binary fission",
+          "Siderophores only function without oxygen"
+        ],
+        answer: 2, // C
+        page: 15,
+        explanation: "Respiration via the Krebs cycle yields substantially more ATP per sugar molecule than anaerobic glycolysis/fermentation, supporting faster growth."
+      },
+      {
+        topic: "Fermentation",
+        q: "Which groups of bacteria perform fermentation?",
+        options: [
+          "Obligate aerobes only",
+          "Obligate intracellular bacteria only",
+          "All bacteria equally",
+          "Neither facultative nor anaerobic bacteria",
+          "Facultative and anaerobic bacteria, but not obligate aerobes"
+        ],
+        answer: 4, // E
+        page: 15,
+        explanation: "Facultative and anaerobic bacteria ferment sugars. Obligate aerobes, which can grow only in the presence of oxygen, do not ferment."
+      },
+      {
+        topic: "Fermentation",
+        q: "In a sugar fermentation test using phenol red as a pH indicator, what color does the medium turn if the sugar is fermented?",
+        options: [
+          "Dark blue",
+          "Yellow",
+          "Bright green",
+          "Colorless",
+          "Deep purple"
+        ],
+        answer: 1, // B
+        page: 15,
+        explanation: "Fermentation produces acidic end products (like lactate), lowering the pH and turning phenol red yellow. If no fermentation occurs, no acid is made and it remains red."
+      },
+      {
+        topic: "Iron Metabolism",
+        q: "In what chemical form is iron required for bacterial growth, and why is it essential?",
+        options: [
+          "Metallic iron; it forms the outer capsule",
+          "Ferrous oxide; it detoxifies hydrogen peroxide",
+          "Iron sulfide; it acts as a pH indicator",
+          "Ferric ion; it is an essential component of cytochromes and other enzymes",
+          "Iron chloride; it replaces ATP in obligate intracellular pathogens"
+        ],
+        answer: 3, // D
+        page: 15,
+        explanation: "Bacteria require iron as ferric ion, which is essential for cytochromes and other key enzymes."
+      },
+      {
+        topic: "Iron Metabolism",
+        q: "Why is iron normally limiting for pathogenic bacteria inside a human host?",
+        options: [
+          "It is sequestered in iron-binding proteins such as transferrin",
+          "The human body contains zero iron",
+          "Iron is rapidly destroyed by catalase",
+          "Ferric ion evaporates at body temperature",
+          "Iron is completely blocked by penicillin"
+        ],
+        answer: 0, // A
+        page: 15,
+        explanation: "Host iron-binding proteins such as transferrin tightly sequester iron, making it scarce for invading bacteria."
+      },
+      {
+        topic: "Iron Metabolism",
+        q: "How do bacteria like Escherichia coli obtain scarce iron from the host?",
+        options: [
+          "By ingesting red blood cells via phagocytosis",
+          "By secreting catalase to dissolve transferrin",
+          "By secreting iron-binding compounds called siderophores (e.g., enterobactin) that chelate iron and transport it back into the cell",
+          "By converting lactic acid into ferric ion",
+          "By mutating their Krebs cycle to stop needing cytochromes"
+        ],
+        answer: 2, // C
+        page: 15,
+        explanation: "Bacteria secrete siderophores (such as enterobactin in E. coli), which chelate ferric iron, bind specific receptors on the bacterial surface, and are actively transported inside the cell."
+      },
+      {
+        topic: "Killing & Mechanisms",
+        q: "According to the Rate of Killing of Microorganisms section, the number of microorganisms killed by a chemical agent is directly proportional to what two factors?",
+        options: [
+          "Temperature and atmospheric pressure",
+          "pH and doubling time",
+          "Nutrient level and colony color",
+          "Oxygen level and catalase activity",
+          "Length of time the agent is applied and concentration of the killing agent"
+        ],
+        answer: 4, // E
+        page: 94,
+        explanation: "Killing depends primarily on the concentration of the killing agent and the length of time the organisms are exposed to it."
+      },
+      {
+        topic: "Killing & Mechanisms",
+        q: "Which of the following is NOT one of the three primary mechanisms by which chemical agents kill microorganisms?",
+        options: [
+          "Disruption of the lipid-containing cell membrane",
+          "Modification of proteins",
+          "Modification of DNA",
+          "Increasing ATP synthesis in the host cell",
+          "None of the above—A, B, and C are the three primary mechanisms"
+        ],
+        answer: 3, // D
+        page: 94,
+        explanation: "Option D (\"Increasing ATP synthesis in the host cell\") is NOT a killing mechanism. Chemical agents act primarily by: (1) disrupting the lipid-containing cell membrane, (2) modifying proteins, or (3) modifying DNA."
+      },
+      {
+        topic: "Infection Control",
+        q: "According to Table 13-1, Standard Precautions apply to which patients?",
+        options: [
+          "Only patients with tuberculosis",
+          "All patients",
+          "Only patients with draining wounds",
+          "Only patients in the operating room",
+          "Only patients with generalized rash"
+        ],
+        answer: 1, // B
+        page: 94,
+        explanation: "Standard precautions (hand hygiene, respiratory hygiene/cough etiquette, safe injection practices, proper disposal of needles/scalpels, and PPE if exposure to blood/body fluids is likely) apply to all patients."
+      },
+      {
+        topic: "Infection Control",
+        q: "Which precaution type is required for a patient with stool incontinence from Clostridium difficile or norovirus, or draining wounds (Table 13-1)?",
+        options: [
+          "Contact precautions (gloves, gown, disinfect room)",
+          "Airborne precautions (negative-pressure room)",
+          "Droplet precautions only",
+          "No precautions beyond standard hand hygiene",
+          "Ultraviolet light room sterilization during care"
+        ],
+        answer: 0, // A
+        page: 94,
+        explanation: "Clostridium difficile, norovirus, generalized rash (e.g., varicella), and draining wounds require Contact precautions: wear gloves and gown, and disinfect the room."
+      },
+      {
+        topic: "Infection Control",
+        q: "Which of the following infections requires Droplet precautions (face mask or face shield for patient and provider; disinfect room) per Table 13-1?",
+        options: [
+          "Tuberculosis",
+          "Measles",
+          "Influenza, Bordetella pertussis, and early Neisseria meningitidis infection",
+          "Clostridium difficile",
+          "Norovirus"
+        ],
+        answer: 2, // C
+        page: 94,
+        explanation: "Respiratory viruses (influenza), Bordetella pertussis, and early Neisseria meningitidis require Droplet precautions."
+      },
+      {
+        topic: "Infection Control",
+        q: "Which infections require Airborne precautions including a negative-pressure isolation room and N-95 respirator if available (Table 13-1)?",
+        options: [
+          "C. difficile and norovirus",
+          "Influenza and E. coli",
+          "N. gonorrhoeae and Shigella",
+          "Hepatitis B and C blood spills",
+          "Tuberculosis, measles, and varicella (chickenpox) when the patient is coughing"
+        ],
+        answer: 4, // E
+        page: 94,
+        explanation: "Airborne precautions are used for TB, measles, and coughing varicella patients because tiny airborne nuclei stay suspended in air."
+      },
+      {
+        topic: "Disinfection & Sterilization",
+        q: "According to Table 13-2, which agent is commonly used to disinfect a surgeon's hands prior to surgery?",
+        options: [
+          "Silver sulfadiazine",
+          "Hypochlorite (bleach)",
+          "Ethylene oxide",
+          "Chlorhexidine",
+          "Thimerosal"
+        ],
+        answer: 3, // D
+        page: 94,
+        explanation: "Chlorhexidine is listed for disinfecting a surgeon's hands prior to surgery."
+      },
+      {
+        topic: "Disinfection & Sterilization",
+        q: "Which agent is commonly used to disinfect the surgical site prior to surgery (Table 13-2)?",
+        options: [
+          "Iodophor",
+          "Benzalkonium chloride (Lysol)",
+          "Filtration",
+          "Silver sulfadiazine",
+          "Ultraviolet light"
+        ],
+        answer: 0, // A
+        page: 94,
+        explanation: "Iodophor is used to disinfect the surgical site prior to surgery."
+      },
+      {
+        topic: "Disinfection & Sterilization",
+        q: "Which disinfectant is used on skin prior to routine venipuncture or immunization (Table 13-2)?",
+        options: [
+          "Hypochlorite (bleach)",
+          "Glutaraldehyde",
+          "70% ethanol",
+          "Ethylene oxide",
+          "Phenol"
+        ],
+        answer: 2, // C
+        page: 94,
+        explanation: "70% ethanol is the standard agent for disinfecting skin prior to venipuncture or immunization."
+      },
+      {
+        topic: "Disinfection & Sterilization",
+        q: "Which agent is listed in Table 13-2 for cleansing burn wounds?",
+        options: [
+          "70% ethanol alone",
+          "Autoclave steam",
+          "Benzalkonium chloride (Lysol)",
+          "Ethylene oxide",
+          "Silver sulfadiazine"
+        ],
+        answer: 4, // E
+        page: 94,
+        explanation: "Silver sulfadiazine is specifically used to cleanse burn wounds (whereas 70% ethanol, chlorhexidine, or hydrogen peroxide are used for general wounds)."
+      },
+      {
+        topic: "Disinfection & Sterilization",
+        q: "Which chemical is used to clean up a blood spill from a patient with hepatitis B or C (Table 13-2)?",
+        options: [
+          "Filtration",
+          "Hypochlorite (bleach, Clorox)",
+          "Thimerosal",
+          "Silver sulfadiazine",
+          "Ultraviolet light"
+        ],
+        answer: 1, // B
+        page: 94,
+        explanation: "Hypochlorite (bleach, Clorox) is used to disinfect areas contaminated by blood spills from patients with hepatitis B or C."
+      },
+      {
+        topic: "Disinfection & Sterilization",
+        q: "How are heat-sensitive surgical instruments (such as endoscopes and respiratory therapy equipment) sterilized (Table 13-2)?",
+        options: [
+          "Autoclave",
+          "70% ethanol",
+          "Benzalkonium chloride (Lysol)",
+          "Ethylene oxide or glutaraldehyde",
+          "Silver sulfadiazine"
+        ],
+        answer: 3, // D
+        page: 94,
+        explanation: "Because endoscopes and respiratory equipment cannot tolerate high heat, they are sterilized with ethylene oxide or glutaraldehyde (whereas non-heat-sensitive items like gowns/drapes use the autoclave)."
+      },
+      {
+        topic: "Disinfection & Sterilization",
+        q: "What method is used to sterilize intravenous solutions, and what agent serves as a preservative in vaccines (Table 13-2)?",
+        options: [
+          "Autoclave for IV solutions; bleach for vaccines",
+          "Filtration for IV solutions; thimerosal (not used in childhood vaccines) or phenol for vaccines",
+          "UV light for IV solutions; chlorhexidine for vaccines",
+          "Ethylene oxide for IV solutions; 70% ethanol for vaccines",
+          "Benzalkonium chloride for IV solutions; iodophor for vaccines"
+        ],
+        answer: 1, // B (Balanced: 9A, 9B, 9C, 9D, 9E)
+        page: 94,
+        explanation: "Filtration sterilizes IV solutions without heat damage, and thimerosal (not used in childhood vaccinations) or phenol is used as a vaccine preservative."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    /* ============================================================
+       STATE
+       ============================================================ */
+    let currentIndex = 0;
+    let score = 0;
+    let questionStartMs = 0;
+    let timerInterval = null;
+    let userRecords = []; // { index, selected, isCorrect, timeSec }
+    let missedList = [];
+    let reviewIndex = 0;
+
+    /* ============================================================
+       DOM REFERENCES
+       ============================================================ */
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const reportScreen = document.getElementById("report-screen");
+    const reviewScreen = document.getElementById("review-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const retakeBtn = document.getElementById("retake-btn");
+    const reviewMissedBtn = document.getElementById("review-missed-btn");
+    const backToReportBtn = document.getElementById("back-to-report-btn");
+    const reviewPrevBtn = document.getElementById("review-prev-btn");
+    const reviewNextBtn = document.getElementById("review-next-btn");
+
+    const questionCounter = document.getElementById("question-counter");
+    const timerPill = document.getElementById("timer-pill");
+    const scoreDisplay = document.getElementById("score-display");
+    const progressFill = document.getElementById("progress-fill");
+    const topicPill = document.getElementById("topic-pill");
+    const questionText = document.getElementById("question-text");
+    const figureContainer = document.getElementById("figure-container");
+    const figureBox = document.getElementById("figure-box");
+    const figureZoomLabel = document.getElementById("figure-zoom-label");
+    const optionsList = document.getElementById("options-list");
+
+    const feedbackSection = document.getElementById("feedback-section");
+    const statusPill = document.getElementById("status-pill");
+    const timeSpentText = document.getElementById("time-spent-text");
+    const explanationText = document.getElementById("explanation-text");
+    const pagePill = document.getElementById("page-pill");
+
+    const lightboxOverlay = document.getElementById("lightbox-overlay");
+    const lightboxContent = document.getElementById("lightbox-content");
+    const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+
+    /* ============================================================
+       HELPER FUNCTIONS
+       ============================================================ */
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatTotalTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = Math.round(totalSec % 60);
+      return `${m}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    function showScreen(screenEl) {
+      [startScreen, quizScreen, reportScreen, reviewScreen].forEach(el => el.classList.add("hidden"));
+      screenEl.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLightbox() {
+      lightboxContent.innerHTML = FIGURE_3_1_SVG;
+      lightboxOverlay.classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      lightboxOverlay.classList.add("hidden");
+    }
+
+    function startTimer() {
+      stopTimer();
+      questionStartMs = performance.now();
+      timerPill.textContent = "0:00";
+      timerInterval = setInterval(() => {
+        const elapsed = (performance.now() - questionStartMs) / 1000;
+        timerPill.textContent = formatClock(elapsed);
+      }, 250);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    /* ============================================================
+       QUIZ FLOW
+       ============================================================ */
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0;
+      userRecords = [];
+      missedList = [];
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      questionCounter.textContent = `Question ${currentIndex + 1} of ${QUESTIONS.length}`;
+      scoreDisplay.textContent = `Score ${score}`;
+      progressFill.style.width = `${((currentIndex) / QUESTIONS.length) * 100}%`;
+      topicPill.textContent = q.topic;
+      questionText.textContent = q.q;
+
+      if (q.hasFigure) {
+        figureBox.innerHTML = FIGURE_3_1_SVG;
+        figureContainer.classList.remove("hidden");
+      } else {
+        figureContainer.classList.add("hidden");
+      }
+
+      optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.type = "button";
+        btn.textContent = `${LETTERS[idx]}. ${optText}`;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+
+      feedbackSection.classList.add("hidden");
+      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "View report" : "Next question";
+      startTimer();
+    }
+
+    function handleAnswer(selectedIdx) {
+      stopTimer();
+      const elapsedSec = Math.max(0.1, (performance.now() - questionStartMs) / 1000);
+      timerPill.textContent = formatClock(elapsedSec);
+
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = selectedIdx === q.answer;
+      if (isCorrect) score++;
+
+      userRecords.push({
+        index: currentIndex,
+        selected: selectedIdx,
+        isCorrect,
+        timeSec: elapsedSec
+      });
+
+      scoreDisplay.textContent = `Score ${score}`;
+      progressFill.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      const buttons = optionsList.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      if (isCorrect) {
+        statusPill.className = "status-pill";
+        statusPill.textContent = "✓ Correct";
+      } else {
+        statusPill.className = "status-pill incorrect";
+        statusPill.textContent = `✕ Incorrect. Correct answer: ${LETTERS[q.answer]}`;
+      }
+
+      timeSpentText.textContent = `Time: ${elapsedSec.toFixed(1)}s`;
+      explanationText.textContent = q.explanation;
+      pagePill.textContent = `Book page ${q.page}`;
+      feedbackSection.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showReport();
+      }
+    }
+
+    /* ============================================================
+       REPORT SCREEN
+       ============================================================ */
+    function showReport() {
+      stopTimer();
+      const totalQ = QUESTIONS.length;
+      const pct = Math.round((score / totalQ) * 100);
+      const totalTime = userRecords.reduce((acc, r) => acc + r.timeSec, 0);
+      const avgTime = totalQ > 0 ? totalTime / totalQ : 0;
+
+      document.getElementById("report-score").textContent = `${score} / ${totalQ}`;
+      document.getElementById("report-percent").textContent = `${pct}%`;
+      document.getElementById("report-total-time").textContent = formatTotalTime(totalTime);
+      document.getElementById("report-avg-time").textContent = `${avgTime.toFixed(1)}s`;
+
+      // Aggregate by topic
+      const topicMap = new Map();
+      QUESTIONS.forEach((q, i) => {
+        if (!topicMap.has(q.topic)) {
+          topicMap.set(q.topic, { total: 0, correct: 0 });
+        }
+        const entry = topicMap.get(q.topic);
+        entry.total++;
+        const rec = userRecords[i];
+        if (rec && rec.isCorrect) entry.correct++;
+      });
+
+      const topicsList = document.getElementById("topics-list");
+      topicsList.innerHTML = "";
+      topicMap.forEach((stats, topicName) => {
+        const ratio = stats.total > 0 ? (stats.correct / stats.total) * 100 : 0;
+        const isWeak = ratio < 70;
+        const row = document.createElement("div");
+        row.className = "topic-row";
+        row.innerHTML = `
+          <div class="topic-row-top">
+            <span class="topic-row-label">${topicName}: ${stats.correct}/${stats.total}</span>
+            <span class="topic-badge">${isWeak ? "Weak area" : "Strong"}</span>
+          </div>
+          <div class="topic-bar-track">
+            <div class="topic-bar-fill" style="width: ${ratio}%;"></div>
+          </div>
+        `;
+        topicsList.appendChild(row);
+      });
+
+      missedList = userRecords.filter(r => !r.isCorrect);
+      if (missedList.length > 0) {
+        reviewMissedBtn.textContent = `Review missed questions (${missedList.length})`;
+        reviewMissedBtn.classList.remove("hidden");
+      } else {
+        reviewMissedBtn.classList.add("hidden");
+      }
+
+      showScreen(reportScreen);
+    }
+
+    /* ============================================================
+       REVIEW MISSED MODE
+       ============================================================ */
+    function openReviewMode() {
+      if (missedList.length === 0) return;
+      reviewIndex = 0;
+      showScreen(reviewScreen);
+      renderReviewItem();
+    }
+
+    function renderReviewItem() {
+      const rec = missedList[reviewIndex];
+      const q = QUESTIONS[rec.index];
+
+      document.getElementById("review-counter").textContent = `Missed ${reviewIndex + 1} of ${missedList.length} (Q${rec.index + 1})`;
+      document.getElementById("review-topic-pill").textContent = q.topic;
+      document.getElementById("review-question-text").textContent = q.q;
+
+      const revFigContainer = document.getElementById("review-figure-container");
+      const revFigBox = document.getElementById("review-figure-box");
+      if (q.hasFigure) {
+        revFigBox.innerHTML = FIGURE_3_1_SVG;
+        revFigContainer.classList.remove("hidden");
+      } else {
+        revFigContainer.classList.add("hidden");
+      }
+
+      const revOptions = document.getElementById("review-options-list");
+      revOptions.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const div = document.createElement("div");
+        div.className = "option-btn";
+        div.textContent = `${LETTERS[idx]}. ${optText}`;
+        if (idx === q.answer) {
+          div.classList.add("correct");
+        } else if (idx === rec.selected) {
+          div.classList.add("wrong");
+        } else {
+          div.classList.add("dimmed");
+        }
+        revOptions.appendChild(div);
+      });
+
+      document.getElementById("review-explanation-text").textContent = q.explanation;
+      document.getElementById("review-page-pill").textContent = `Book page ${q.page}`;
+
+      reviewPrevBtn.disabled = reviewIndex === 0;
+      reviewPrevBtn.style.opacity = reviewIndex === 0 ? "0.45" : "1";
+      reviewNextBtn.textContent = reviewIndex === missedList.length - 1 ? "Back to report" : "Next missed";
+    }
+
+    /* ============================================================
+       EVENT LISTENERS
+       ============================================================ */
+    startBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", nextQuestion);
+    retakeBtn.addEventListener("click", startQuiz);
+    reviewMissedBtn.addEventListener("click", openReviewMode);
+    backToReportBtn.addEventListener("click", () => showScreen(reportScreen));
+
+    reviewPrevBtn.addEventListener("click", () => {
+      if (reviewIndex > 0) {
+        reviewIndex--;
+        renderReviewItem();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    reviewNextBtn.addEventListener("click", () => {
+      if (reviewIndex < missedList.length - 1) {
+        reviewIndex++;
+        renderReviewItem();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showScreen(reportScreen);
+      }
+    });
+
+    figureBox.addEventListener("click", openLightbox);
+    figureZoomLabel.addEventListener("click", openLightbox);
+    document.getElementById("review-figure-box").addEventListener("click", openLightbox);
+    document.getElementById("review-figure-zoom-label").addEventListener("click", openLightbox);
+    lightboxCloseBtn.addEventListener("click", closeLightbox);
+    lightboxOverlay.addEventListener("click", (e) => {
+      if (e.target === lightboxOverlay) closeLightbox();
+    });
+  </script>
+</body>
+</html>
